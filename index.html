@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="JOURNAL">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#E9F0F7">
-<meta name="journal-ver" content="76">
+<meta name="journal-ver" content="77">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -983,6 +983,55 @@ nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentT
 .hanko svg{transform:rotate(-9deg);animation:hanko 1.15s both} @keyframes hanko{0%{transform:rotate(-20deg) scale(2);opacity:0}16%{transform:rotate(-9deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
 .empty-art{background:var(--card);padding:22px 15px 20px;text-align:center} .empty-art svg{display:block;margin:0 auto 8px} :root[data-dark] .empty-art g{stroke:#cfc3b2}
 .bk-filter button,.recv button{border-radius:var(--pill)}
+
+/* ===== 一枚の紙に：枠を重ねるのをやめ、余白と線で分ける ===== */
+:root{--side:20px}
+.view .card::before,.view .notice::before,.view .sc-card::before,.compass-btn::before,#home-sched .sc-card::before,#plan-body .sc-card::before,#vis-body .sc-card::before{display:none}
+.card,.sc-card,.notice{padding:0;--c:var(--text)!important} .view,.view .view{gap:22px}
+.hb-lb,.sc-lb,.view .card h2,.view .card h2.accent,.morn .card h2,.morn .card h2.accent,#plan-body .sc-lb,#vis-body .sc-lb,.view .group>.label{font:600 19px/1.5 var(--hand);color:var(--text);padding:0}
+.hb-lb span{font:400 13px var(--font);margin-left:8px} .sc-card .sc-lb + .sc-lb,.sc-card .sc-lb[style*="margin-top"]{font:700 12px var(--font);color:var(--sub)}
+.link,.sc-more{font-size:13px;color:var(--sub)}
+/* 今日：絵は端から端まで。下は「書く」「今日」「振り返る」 */
+#v-today{gap:0} .desk{margin:0 calc(-1*var(--side));background:none} .desk svg.pic{aspect-ratio:375/194}
+.desk .day{padding:16px var(--side) 2px} .desk .big{font-size:34px;line-height:1.2} #week{padding:8px calc(var(--side) - 8px) 0} .run{margin:4px 8px 0}
+.part{display:flex;flex-direction:column;gap:26px;padding:24px 0 30px} .part + .part{border-top:1px solid var(--text)} .p-write{gap:14px;padding-top:18px}
+.p-write>.group{gap:10px} #entry-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#w-panel{padding:14px;background:var(--soft)} #w-panel .fold{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.mode[aria-label="書く種類"]{display:flex;gap:22px;background:none} .mode[aria-label="書く種類"] button{flex:none;min-height:44px;padding:0;border-bottom:2px solid transparent;font-size:15px} .mode[aria-label="書く種類"] button[aria-pressed="true"]{border-bottom-color:var(--stamp)}
+#entry{min-height:0;height:118px;padding:0 2px;background-position:0 0;border:0;border-top:1px solid var(--line);transition:height .2s;resize:none} #entry.wide{height:262px} #entry:focus-visible{outline:0;border-top-color:var(--text)}
+.write-bar{margin-top:2px} .mic-row:not(:has(span:not(:empty))){display:none}
+#hand-add .btn{min-height:44px;border:0;background:none;font-size:13px;font-weight:400;color:var(--sub);justify-content:flex-start!important;padding:0} #hand-add>.small{display:none}
+.moods{padding:0}
+.ch-t{border:0;padding:0;font-size:24px} .p-do{gap:30px}
+.sc-t{border-top:1px solid var(--line);padding:3px 0} #home-sched .sc-lb + .sc-t{border-top:0}
+/* 判子の台紙 */
+.hb-stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px 6px;margin-top:10px}
+.hb-cell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0} .hb-cell .hb-box,.hb-cell .hb-box.on{width:56px;height:56px}
+.hb-cell b{font-size:13px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere} .hb-cell .small{font-size:12px}
+.hb-tri{border:0;background:none;font:400 12px/1.4 var(--font);color:var(--sub);padding:4px 2px 8px;min-height:36px} .hb-tri i{display:inline-block;width:12px;height:12px;margin-right:3px;vertical-align:-1px;background:var(--stamp);-webkit-mask:var(--sankaku) center/contain no-repeat;mask:var(--sankaku) center/contain no-repeat}
+.compass-btn{padding:0;background:none;gap:12px} .compass-btn .cb-icon{width:48px;height:48px} .compass-btn .cb-icon svg{width:48px;height:48px}
+/* 何年前の今日は、昔の紙として端まで */
+#ly-card{margin:-24px calc(-1*var(--side)) 0;padding:24px var(--side) 22px} .ly-years{gap:18px} .ly-years button,.ly-years button[aria-pressed="true"]{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:0;color:var(--sub)} .ly-years button[aria-pressed="true"]{color:var(--stamp);border-color:var(--stamp)}
+/* ほかの画面 */
+.item{padding:16px 0} .recent{padding:13px 0} .item .year{color:var(--text)} .list>.item:first-child,.list>.recent:first-child{border-top:0}
+#rv-mode{margin:0 calc(-1*var(--side)) 0;padding:0 8px;border-bottom:1px solid var(--line)} .mode button,.seg2 button,.fm-seg button,.plan-mode button,.vis-tabs button{border-bottom-width:2px;border-bottom-color:transparent}
+#sum-kind,.plan-mode,.fm-seg{border-bottom:1px solid var(--line)}
+#cal-wrap,.view>.rawfold,.view .view>.rawfold{border:0;padding:0} .datebar{border-top:1px solid var(--text);padding:8px 0 0;margin:0 -8px} #rv-years-pane{gap:12px} #rv-years-pane>.group{margin-top:14px}
+.spick{padding:0} #rv-books>.item{padding:18px 0;border-top:1px solid var(--line)} #rv-books>.item:first-child{border-top:0}
+.scard{padding-inline:0}
+.todo{padding:13px 0} .todo .mini{border:0;background:none;padding:0 0 0 10px;color:var(--sub);font-weight:400} .due{border:0;padding:0;background:none;color:var(--sub)} .due.over,.due.late{color:var(--stamp)} .due.today{background:none;color:var(--stamp)}
+.todo-opts{display:none} .todo-add:focus-within + .todo-opts,.todo-add:has(input:not(:placeholder-shown)) + .todo-opts,.todo-opts:focus-within{display:flex}
+#v-todo{gap:14px} #v-todo>.head + .group{padding-top:18px} .todo-foot{border-top:1px solid var(--line);padding-top:16px;margin-top:10px}
+.empty-art{padding:20px 0} .prefs{border-top:0}
+nav.tabs [data-view]{--n:var(--accent)!important} nav.tabs button[aria-current="page"]{color:var(--onAccent)}
+.plan .sc-card{padding:0} .plan .morn-body{gap:24px} .tl{margin-inline:0}
+#rv-mode{margin-top:-14px} .p-back{padding-top:0!important;border-top:0!important} .p-back #ly-card{margin-top:0}
+.cal-grid button{min-height:0;height:46px} #rv-habit-body{display:flex;flex-direction:column;gap:34px}
+.sc-lb .small{font-family:var(--font);font-weight:400} .wk-day.today{box-shadow:none}
+.cal-legend{display:none}
+.cal-grid button{aspect-ratio:auto;width:100%}
+.pref{padding-inline:0} .pref>summary{padding-inline:0} .scard>summary{padding:14px 0} .scard .sbody{padding-inline:0}
+.desk .day{align-items:flex-end} .desk .link,.desk .eyebrow{white-space:nowrap} .sc-more{font-family:var(--font);font-weight:400}
 </style>
 
 </head>
@@ -1029,37 +1078,21 @@ nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentT
 <!-- 今日を書く -->
 <section id="v-today" class="view">
   <div class="head"><button type="button" class="gear" data-gear aria-label="設定"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.800a3.200 3.200 0 1 0 .1 0M12 2.500v3M12 18.500v3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M2.500 12h3M18.500 12h3M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg></button><h1>JOURNAL</h1><button type="button" class="bell" id="bell-btn" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
-  <div class="desk"><div id="desk-pic"></div><div class="day"><div><div class="eyebrow" id="t-eyebrow"></div><div class="big" id="t-date" role="heading" aria-level="2"></div></div><button class="link" id="w-change" type="button">別の日の分を書く</button></div><div id="week"></div></div>
-  <article class="card ch-card" id="ch-card" hidden></article>
-  <article class="card hb-card" id="hb-card" hidden></article>
-  <article class="card gci-card" id="gci-card" hidden></article>
-  <div class="vis-open-row"><button type="button" class="compass-btn" id="vis-open"><span class="cb-icon" id="nib-compass"></span><span class="cb-text"><b>MY COMPASS</b><small id="vis-streak">今日の方角を確かめる</small></span><svg class="cb-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
-  <div id="home-sched" hidden></div>
+  <div class="desk"><div id="desk-pic"></div><div class="day"><div><div class="eyebrow" id="t-eyebrow"></div><div class="big" id="t-date" role="heading" aria-level="2"></div></div><button class="link" id="w-change" type="button">別の日を書く</button></div><div id="week"></div></div>
+  <div class="part p-write">
   <div class="notice" id="w-panel" hidden>
     <div class="group">
       <label class="label" for="w-date" style="padding:0">書く日を選ぶ</label>
       <input type="date" id="w-date" class="date-input">
       <div class="row-between"><span class="small" id="w-note"></span><button class="link" id="w-back" type="button">今日に戻る</button></div>
     </div>
-  </div>
-
-
-  <details class="notice fold" id="missing" hidden>
+    <details class="fold" id="missing" hidden>
     <summary><span>書いていない日があります</span><span class="v small" id="missing-count"></span></summary>
     <div class="small">この2週間で記録がない日です。押すと、その日の分を書けます。</div>
     <div class="chips three" id="missing-list"></div>
   </details>
 
-  <article class="card yd-card" id="yd-card" hidden></article>
-  <article class="card" id="ly-card">
-    <div class="row-between"><h2 class="accent" id="ly-title">何年前の今日</h2><span class="small" id="ly-date"></span></div>
-    <div class="ly-years" id="ly-years" hidden></div>
-    <div class="body" id="ly-body"><span class="empty">読み込んでいます</span></div>
-    <div class="box" id="ly-insight" hidden><b>気づき</b><span></span></div>
-    <details class="rawfold" id="ly-raw" hidden><summary id="ly-raw-label">原文を読む</summary><div class="entries-wrap"></div></details>
-    <details id="ly-hand" hidden><summary class="mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>この日の手書きのページを見る</summary><div class="hand-imgs"></div></details>
-  </article>
-
+  </div>
   <div class="group" id="mood-group">
     <div class="label en" id="mood-label">今日の調子</div>
     <div class="moods" id="mood" role="group" aria-labelledby="mood-label"></div>
@@ -1079,7 +1112,7 @@ nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentT
     <div class="hand-add" id="hand-add" hidden>
       <label class="btn ghost" for="hand-file" style="display:flex;align-items:center;justify-content:center;gap:8px">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
-        手書きのページを追加
+        手書きのページを写真で追加
       </label>
       <input type="file" id="hand-file" accept="image/*" hidden>
       <div class="small" style="text-align:center">GoodNotesのページの画面写真などを選ぶと、AIが文字にしてこの日の記録に入れます</div>
@@ -1104,9 +1137,29 @@ nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentT
     <div class="status" id="ai-status" role="status"></div>
   </article>
 
+  <article class="card gci-card" id="gci-card" hidden></article>
+  </div>
+  <div class="part p-do">
+  <article class="card ch-card" id="ch-card" hidden></article>
+  <div id="home-sched" hidden></div>
+  <article class="card hb-card" id="hb-card" hidden></article>
+  <div class="vis-open-row"><button type="button" class="compass-btn" id="vis-open"><span class="cb-icon" id="nib-compass"></span><span class="cb-text"><b>MY COMPASS</b><small id="vis-streak">今日の方角を確かめる</small></span><svg class="cb-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="part p-back">
+  <article class="card" id="ly-card">
+    <div class="row-between"><h2 class="accent" id="ly-title">何年前の今日</h2><span class="small" id="ly-date"></span></div>
+    <div class="ly-years" id="ly-years" hidden></div>
+    <div class="body" id="ly-body"><span class="empty">読み込んでいます</span></div>
+    <div class="box" id="ly-insight" hidden><b>気づき</b><span></span></div>
+    <details class="rawfold" id="ly-raw" hidden><summary id="ly-raw-label">原文を読む</summary><div class="entries-wrap"></div></details>
+    <details id="ly-hand" hidden><summary class="mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>この日の手書きのページを見る</summary><div class="hand-imgs"></div></details>
+  </article>
+
   <div class="group" id="older-group" hidden>
     <div class="label">もっと前の今日</div>
     <div class="list" id="older-list"></div>
+  </div>
+  <article class="card yd-card" id="yd-card" hidden></article>
   </div>
 </section>
 
@@ -1128,7 +1181,7 @@ nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentT
       <div class="cal-head"><button class="icon-btn" id="cal-prev" type="button" aria-label="前の月">‹</button><b id="cal-label"></b><button class="icon-btn" id="cal-next" type="button" aria-label="次の月">›</button></div>
       <div class="cal-grid" id="cal-grid"></div>
       <div class="cal-legend"><span><i class="wa"></i>書いた日</span><span><i class="kyo"></i>今日</span></div>
-      <div class="small" id="cal-note">赤い丸の日に記録があります。押すと、その日の記録が下に出ます。</div>
+      <div class="small" id="cal-note">赤い丸は書いた日です。押すと、その日の記録が下に出ます。</div>
       <button class="btn ghost" id="cal-write" type="button" hidden></button>
     </div>
   </details>
@@ -1187,16 +1240,17 @@ nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentT
 <section id="v-todo" class="view" hidden>
   <div class="head head-b"><button type="button" class="gear" data-gear aria-label="設定"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.800a3.200 3.200 0 1 0 .1 0M12 2.500v3M12 18.500v3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M2.500 12h3M18.500 12h3M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg></button><h1>TODO</h1><button type="button" class="bell" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
   <div class="group">
-    <label class="label" for="todo-in">TODOを追加</label>
     <div class="todo-add"><input id="todo-in" class="date-input" type="text" placeholder="やることを書く" enterkeyhint="done"><button class="btn" id="todo-add" type="button">追加</button></div>
     <div class="todo-opts"><label for="todo-due">期限</label><input type="date" id="todo-due" class="date-input" aria-label="期限（なくても大丈夫）"><span>なくても大丈夫です。期限の日の朝にお知らせします</span></div>
+  </div>
+  <div class="list" id="todo-open"></div>
+  <details class="rawfold" id="todo-done-wrap" hidden><summary id="todo-done-label">終わったこと</summary><div class="list" id="todo-done"></div></details>
+  <div id="todo-sugg"></div>
+  <div class="group todo-foot">
     <div class="small">JOURNALに書いた「やる」こと、IDEAの次の一歩、本の1つの行動は、保存すると自動でここに入ります。いらないものは消してください。</div>
     <button class="btn ghost" id="todo-scan" type="button">最近2週間の記録から拾う</button>
     <div class="status" id="todo-scan-status" role="status"></div>
   </div>
-  <div id="todo-sugg"></div>
-  <div class="list" id="todo-open"></div>
-  <details class="rawfold" id="todo-done-wrap" hidden><summary id="todo-done-label">終わったこと</summary><div class="list" id="todo-done"></div></details>
 </section>
 
 <!-- 設定 -->
@@ -1512,7 +1566,7 @@ const ls = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e
 
 /* ---------- 見た目の選択肢 ---------- */
 const BGS = {
-  cho:{label:"帳面",bg:"#E2E7E1",card:"#FFFFFF",soft:"#F1F4EF",text:"#2C384C",sub:"#566274",line:"#D6DDD8",bar:"#FFFFFF",dark:false},
+  cho:{label:"帳面",bg:"#FFFFFF",card:"#FFFFFF",soft:"#F1F4EF",text:"#2C384C",sub:"#566274",line:"#D6DDD8",bar:"#FFFFFF",dark:false},
   white:{label:"白",bg:"#F2F2F7",card:"#FFFFFF",soft:"#F4F4F8",text:"#1C1C1E",sub:"#6C6C70",line:"#D8D8DC",bar:"#F9F9FB",dark:false},
   kinari:{label:"生成り",bg:"#F4F0E7",card:"#FFFDF8",soft:"#F7F3EA",text:"#2A2723",sub:"#6B655B",line:"#E0D9CB",bar:"#F8F5EE",dark:false},
   gray:{label:"薄い灰",bg:"#E8E8E6",card:"#F7F7F5",soft:"#EFEFED",text:"#222222",sub:"#5F5F5C",line:"#D2D2CF",bar:"#EFEFED",dark:false},
@@ -1595,6 +1649,7 @@ function applyTheme(){
   const r = document.documentElement.style;
   const set = (k, v) => r.setProperty(k, v);
   ["bg","card","soft","text","sub","line","bar"].forEach((k) => set("--" + k, t[k]));
+  set("--card", t.bg); set("--bar", t.bg); set("--soft", "color-mix(in srgb," + t.text + " 5%," + t.bg + ")"); set("--line", "color-mix(in srgb," + t.text + " 15%," + t.bg + ")");
   const a = tone(c, i, t.dark);
   set("--accent", a);
   set("--onAccent", t.dark ? "#0B0B0C" : (LIGHT_L[i] >= 46 ? "#0B0B0C" : "#FFFFFF"));
@@ -1653,7 +1708,7 @@ function deskSvg(ds, hour){
   const m = Number(ds.slice(5, 7)), d = Number(ds.slice(8)), t = hour >= 18 || hour < 5 ? "night" : hour >= 16 ? "dusk" : "day", s = m === 6 && t === "day" ? ["#b3bfc9", "#d8dfe0"] : SKY[t], nt = t === "night";
   const it = m === 12 && d >= 10 && d <= 25 ? ITEM.xmas : ITEM[m], out = OUT[m === 12 || m < 3 ? "huyu" : m < 5 ? "haru" : m === 5 ? "midori" : m === 6 ? "ame" : m < 9 ? "natsu" : "aki"];
   const ink = 'fill="none" stroke="#5e4c40" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"';
-  return '<svg class="pic" viewBox="0 0 375 214" preserveAspectRatio="xMidYMid slice" role="img" aria-label="窓辺の机の絵。机の上に、開いた日記帳と' + it[0] + '">'
+  return '<svg class="pic" viewBox="0 10 375 194" preserveAspectRatio="xMidYMid slice" role="img" aria-label="窓辺の机の絵。机の上に、開いた日記帳と' + it[0] + '">'
     + '<defs><linearGradient id="dkSky" x2="0" y2="1"><stop offset="0" stop-color="' + s[0] + '"/><stop offset="1" stop-color="' + s[1] + '"/></linearGradient><clipPath id="dkWin"><path d="M30 20h188v94H30z"/></clipPath></defs>'
     + '<g filter="url(#nijimi)"><path d="M-12-12h400v240H-12z" fill="' + (nt ? "#cdbb9c" : "#efe5cf") + '"/>' + (nt ? '<circle cx="304" cy="112" r="92" fill="#f7e2a8" opacity=".75"/>' : '') + '</g>'
     + '<g clip-path="url(#dkWin)"><g filter="url(#nijimi)"><path d="M20 10h208v114H20z" fill="url(#dkSky)"/>' + (m === 6 && !nt ? '' : t === "day" ? '<circle cx="190" cy="44" r="11" fill="#f6d77e"/>' : nt ? '<path d="M188 32a13 13 0 1 0 9 21 12 12 0 0 1-9-21z" fill="#fff0c4"/>' : '<circle cx="176" cy="88" r="13" fill="#f7cf8a"/>')
@@ -1680,7 +1735,7 @@ function deskLive(ds, hour){
       + (kind === "yuki" ? '<circle r="' + (1.6 + i % 3 * .6) + '" fill="#fff"/>' : kind === "ame" ? '<path d="M0 0l-3 11" stroke="' + (night ? "#a9bfd2" : "#7f9bb2") + '" stroke-width="1.400"/>' : '<path d="M0-3q4 2 0 6-4-3 0-6z" fill="' + (kind === "hana" ? "#f1b8c4" : i % 2 ? "#e3ac4b" : "#d9793f") + '"/>') + '</g></g>';
   }
   if (night && kind !== "ame") f = [[48, 30], [84, 26], [112, 40], [146, 28], [206, 34], [66, 56], [158, 54]].map(([x, y], i) => '<circle class="star" cx="' + x + '" cy="' + y + '" r="1.300" fill="#fff0c4" style="animation-delay:-' + i * .9 + 's"/>').join("") + f;
-  return '<svg class="live" viewBox="0 0 375 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="dkPane"><path d="M32 22h90v42H32zM126 22h90v42h-90zM32 68h90v44H32zM126 68h20v44h-20zM194 68h22v44h-22z"/></clipPath></defs><g clip-path="url(#dkPane)">' + f + '</g>'
+  return '<svg class="live" viewBox="0 10 375 194" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="dkPane"><path d="M32 22h90v42H32zM126 22h90v42h-90zM32 68h90v44H32zM126 68h20v44h-20zM194 68h22v44h-22z"/></clipPath></defs><g clip-path="url(#dkPane)">' + f + '</g>'
     + '<path class="tail" d="M184 116q14 4 12 16-2 8-9 6" fill="none" stroke="#5e4c40" stroke-width="7" stroke-linecap="round"/><path class="tail" d="M184 116q14 4 12 16-2 8-9 6" fill="none" stroke="#e8b878" stroke-width="4.500" stroke-linecap="round"/>'
     + '<g fill="none" stroke="' + (night ? "#fff8e6" : "#a08d78") + '" stroke-width="1.800" stroke-linecap="round"><path class="yuge" d="M279 167q-4-6 0-11t0-11"/><path class="yuge b" d="M288 167q-4-6 0-11t0-11"/></g></svg>';
 }
@@ -1718,7 +1773,7 @@ function paintWriteDate(){
   paintDesk();
   const [y, m, d] = TODAY.split("-").map(Number);
   const isToday = TODAY === REAL_TODAY;
-  $("t-eyebrow").textContent = y + "年 " + WD[new Date(y, m - 1, d).getDay()] + "曜日" + (isToday ? "" : "　（この日の分を書いています）");
+  $("t-eyebrow").textContent = y + "年 " + WD[new Date(y, m - 1, d).getDay()] + "曜日" + (isToday ? "" : "　・この日の分");
   $("t-date").textContent = m + "月" + d + "日";
   $("ly-title").textContent = isToday ? "何年前の今日" : "何年前のこの日";
   $("today-h").textContent = isToday ? "今日の記録" : "この日の記録";
@@ -1886,16 +1941,14 @@ function paintHabits(){
   const el = $("hb-card"), day = mornDay(), list = hbAll().filter((h) => hbScheduled(h, day));
   const done = list.filter((h) => hbState(h, day)).length;
   el.hidden = false;
-  el.innerHTML = '<div class="row-between"><span class="hb-lb">習慣<span>' + done + '/' + list.length + '</span></span><button type="button" class="link" data-hbgo>習慣の設定 ›</button></div>'
+  el.innerHTML = '<div class="row-between"><span class="hb-lb">習慣<span>' + done + '/' + list.length + '</span></span><button type="button" class="link" data-hbgo>設定 ›</button></div><div class="hb-stamps">'
     + (false ? '<div class="hb-row"><span class="hb-box b' + (typeof mood === "number" ? " on" : "") + '" aria-hidden="true"></span><div class="hb-t"><b>今日の調子</b><span class="small">' + (typeof mood === "number" ? "調子 " + mood + "　（下のTODAY'S CONDITIONで変えられます）" : "1〜5を押してください") + '</span></div>'
       + (typeof mood === "number" ? '' : '<div class="hb-mood">' + [1, 2, 3, 4, 5].map((n) => '<button type="button" data-hbmood="' + n + '">' + n + '</button>').join("") + '</div>') + '</div>' : '')
     + list.map((h) => {
       const st = hbState(h, day), n = hbStreak(h), c = h.kind === "life" ? "y" : "b";
-      return '<div class="hb-row"><button type="button" class="hb-box ' + c + (st ? " on" : "") + (st === "m" ? " min" : "") + '" ' + (h.auto ? 'data-hbauto' : 'data-hbck="' + esc(h.id) + '"') + ' aria-pressed="' + !!st + '" aria-label="' + esc(h.name) + '"></button>'
-        + '<div class="hb-t"><b>' + esc(h.name) + (h.time ? '<span>' + esc(h.time) + 'に知らせ</span>' : '') + '</b>'
-        + '<span class="small">' + (h.auto ? (st ? "今朝は終わりました" : "朝の流れを終えると自動で✓") : st === "m" ? "最低ラインで✓" : h.min ? "最低ライン　" + esc(h.min) : "") + '</span></div>'
-        + (!st && h.min && !h.auto ? '<button type="button" class="mini hb-min" data-hbmin="' + esc(h.id) + '">最低ラインで✓</button>' : '<span class="small hb-n">' + (n ? n + '日続いています' : '') + '</span>') + '</div>';
-    }).join("");
+      return '<div class="hb-cell"><button type="button" class="hb-box ' + c + (st ? " on" : "") + (st === "m" ? " min" : "") + '" ' + (h.auto ? 'data-hbauto' : 'data-hbck="' + esc(h.id) + '"') + ' aria-pressed="' + !!st + '" aria-label="' + esc(h.name) + '"></button><b>' + esc(h.name) + '</b>'
+        + (!st && h.min && !h.auto ? '<button type="button" class="hb-tri" data-hbmin="' + esc(h.id) + '" aria-label="最低ラインで記録：' + esc(h.min) + '"><i></i>' + esc(h.min) + '</button>' : '<span class="small">' + (n ? n + '日目' : st ? '' : 'まだ') + '</span>') + '</div>';
+    }).join("") + "</div>";
 }
 async function hbSet(day, id, v){
   const ym = day.slice(0, 7), m = await hbLoadMonth(ym), k = hbDayKey(day);
@@ -2630,7 +2683,7 @@ async function reflLeave(){
   writeHome(); paintYd();
 }
 // ふだん書く日：朝5時までは前の日の分
-function writeHome(){ const h = mornDay(); $("w-panel").hidden = h === REAL_TODAY; $("w-date").value = h; setWriteDate(h); }
+function writeHome(){ const h = mornDay(); $("w-panel").hidden = true; $("w-date").value = h; setWriteDate(h); }
 // トップの「今日の一歩」と「昨日」
 async function paintCh(){
   const el = $("ch-card"); if (!el || !db) return;
@@ -2769,7 +2822,7 @@ document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-rvwrite]"); if (!b) return;
   const dt = b.dataset.rvwrite;
   document.querySelector('nav.tabs button[data-view="today"]').click();
-  if (dt !== REAL_TODAY){ $("w-panel").hidden = false; $("w-date").value = dt; setWriteDate(dt); }
+  if (dt !== REAL_TODAY){ $("w-date").value = dt; setWriteDate(dt); }
   setTimeout(() => entryEl.focus(), 200);
 });
 function paintRecent(rows){
@@ -2979,7 +3032,7 @@ async function syncSheet(quiet){ return;   // 前の仕組み（LOGシートか�
 $("p-import").addEventListener("click", () => syncSheet(false));
 
 /* ---------- 溜め日記：書いていない日 ---------- */
-$("week").addEventListener("click", (ev) => { const b = ev.target.closest("[data-w7]"); if (!b) return; $("w-panel").hidden = b.dataset.w7 === REAL_TODAY; $("w-date").value = b.dataset.w7; setWriteDate(b.dataset.w7); loadMissing().catch(() => {}); });
+$("week").addEventListener("click", (ev) => { const b = ev.target.closest("[data-w7]"); if (!b) return; $("w-panel").hidden = true; $("w-date").value = b.dataset.w7; setWriteDate(b.dataset.w7); loadMissing().catch(() => {}); });
 async function loadMissing(){
   if (!db) return;
   loadCalDays().then(paintWeek).catch(() => {});
@@ -3626,7 +3679,7 @@ function paintHomeSched(){
   const day = mornDay(), L = dayList(day);
   if (!L.must.length && !L.time.length && !L.allday.length){ el.hidden = true; el.innerHTML = ""; return; }
   el.hidden = false;
-  el.innerHTML = '<div class="sc-card"><div class="sc-lb row-lb"><span>今日の予定</span><button type="button" class="sc-more" data-plan="' + day + '">予定を直す</button></div>'
+  el.innerHTML = '<div class="sc-card"><div class="sc-lb row-lb"><span>今日の予定</span><button type="button" class="sc-more" data-plan="' + day + '">直す ›</button></div>'
     + L.allday.map((x) => alldayRow(x, day)).join("")
     + (L.time.length ? L.time.map((x) => '<div class="sc-t"><span class="tm">' + tRangeHtml(x) + '</span>' + scCk(x, day) + '</div>').join("") : '')
     + (L.must.length ? (L.time.length || L.allday.length ? '<div class="sc-lb" style="margin-top:6px">MUST DO</div>' : '') + L.must.map((x) => scCk(x, day)).join("") : '') + '</div>';
@@ -4669,13 +4722,15 @@ $("p-backup-all").addEventListener("click", async () => {
 /* ---------- 画面切り替え ---------- */
 document.addEventListener("click", (ev) => { if (ev.target.closest("[data-gear]")) document.querySelector('nav.tabs button[data-view="prefs"]').click(); });
 // どの画面からでも、押したらすぐ書ける（iPhoneで文字盤が出るよう、押した流れのまま欄に入る）
+entryEl.addEventListener("focus", () => entryEl.classList.add("wide")); if (entryEl.value) entryEl.classList.add("wide");
 $("write-go").addEventListener("click", (ev) => {
+  entryEl.classList.add("wide");
   ev.stopPropagation();
   if (currentView !== "today") document.querySelector('nav.tabs button[data-view="today"]').click();
-  const top = $("entry-label").getBoundingClientRect().top - $("scr").getBoundingClientRect().top + $("scr").scrollTop - 112;
+  const top = document.querySelector(".mode[aria-label='書く種類']").getBoundingClientRect().top - $("scr").getBoundingClientRect().top + $("scr").scrollTop - 62;
   $("scr").scrollTop = top; entryEl.focus({preventScroll: true});
 });
-let currentView = "today", prefsRendered = false, fontsLoaded = false;
+let calOnce = false, currentView = "today", prefsRendered = false, fontsLoaded = false;
 document.querySelector("nav.tabs").addEventListener("click", (ev) => {
   const b = ev.target.closest("button[data-view]"); if (!b) return;
   const v = b.dataset.view;
@@ -4686,7 +4741,7 @@ document.querySelector("nav.tabs").addEventListener("click", (ev) => {
   ["today","sched","review","todo","prefs"].forEach((k) => { $("v-" + k).hidden = v !== k; });
   if (v === "sched") schedTabOpen();
   window.scrollTo(0, 0); if ($("scr")) $("scr").scrollTop = 0;
-  if (v === "review") renderPane();
+  if (v === "review"){ if (!calOnce){ calOnce = true; $("cal-wrap").open = true; } renderPane(); }
   if (v === "todo") renderTodo();
   if (v === "prefs"){ if (!prefsRendered){ prefsRendered = true; renderPrefs(); } renderHandStatus(); renderPush().catch(() => {}); }
 });
