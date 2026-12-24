@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="JOURNAL">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#E9F0F7">
-<meta name="journal-ver" content="75">
+<meta name="journal-ver" content="76">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -534,7 +534,7 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.5}
 .cal-grid button:disabled{color:var(--line)}
 
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@400;600&display=swap">
 <style>
 /* 一列の日記帳。上に過去の自分、下に今日を書く。色と文字は設定から変数で差し替える */
 :root{
@@ -811,12 +811,186 @@ nav.tabs button{position:relative;border:0;background:transparent;display:flex;f
 nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
 @media (prefers-reduced-motion:no-preference){.seg button,.chip,.dot{transition:background .15s,box-shadow .15s}}
 </style>
+<style>
+:root{--maru:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M25%205C13%204%205%2013%205%2024s8%2019%2019%2019%2020-9%2019-20S35%205%2023%206%22/%3E%3Cpath%20d%3D%22M25%2014c-7-1-12%204-12%2010s5%2011%2011%2011%2011-5%2011-11-5-10-11-10%22/%3E%3C/g%3E%3C/svg%3E");--sankaku:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24%207l18%2033-37-1z%22/%3E%3C/g%3E%3C/svg%3E");--check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2025c4%203%207%207%209%2012C23%2024%2031%2014%2042%207%22/%3E%3C/g%3E%3C/svg%3E");--wa:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M27%204C14%203%204%2012%204%2024s9%2021%2021%2020%2020-10%2019-21S35%204%2021%206%22/%3E%3C/g%3E%3C/svg%3E")}
+/* ===== 机の上の日記帳（はればれアプリの作り方にならった仕立て。色と文字は設定の変数に従う） =====
+   アプリの言葉はゴシック、自分が書いた言葉は手書き文字（--hand）。紙は角を折り、済んだ印は判子で押す */
+:root{--hand:'Klee One','Hiragino Mincho ProN',cursive;--stamp:#B5482F;--leaf:#3F6B3A;--brick:#A84535;--brown:#8A5618;--brass:#A87A22;--ctl:color-mix(in srgb,var(--sub) 62%,var(--card));--side:10px}
+:root[data-dark]{--stamp:#EB8A74;--leaf:#9CC79A;--brick:#EE9C8A;--brown:#E0B274;--brass:#DDB65C}
+body{line-height:1.7}
+#scr{padding-top:0}
+.wrap{padding:0 max(var(--side),env(safe-area-inset-right,0px)) calc(var(--navh,110px) + 28px) max(var(--side),env(safe-area-inset-left,0px))}
+.view{gap:10px}
+.view .view{gap:10px}
+/* 上の帯＝日記帳の表紙 */
+.view>.head{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;min-height:52px;padding:env(safe-area-inset-top,0px) 0 0;margin:0 calc(-1*var(--side));background:var(--accent);color:var(--onAccent);box-shadow:0 0 0 100vmax var(--accent);clip-path:inset(0 -100vmax)}
+.view>.head h1{grid-column:2;grid-row:1;font:600 20px/52px var(--hand);letter-spacing:.12em;text-align:center;color:inherit;white-space:nowrap}
+.view>.head .bell{grid-column:3;grid-row:1;position:relative;right:auto;top:auto;transform:none;justify-self:center;margin:0;padding:11px;color:inherit}
+.view>.head .bell-n,.plan-row .bell .bell-n{top:4px;right:2px;background:var(--stamp);color:#fff}
+.view>.head .nib{grid-column:1;grid-row:1;justify-self:center}
+:root[data-dark] .bell-n{color:#1b1b1b}
+/* 机と窓の絵、その下に日付 */
+.desk{background:var(--card);margin-top:0}
+.desk svg.pic{display:block;width:100%;height:auto;aspect-ratio:375/214;background:#e9dfc9}
+.desk .day{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:9px 15px 11px}
+.desk .eyebrow{font-size:12px;font-weight:400;line-height:1.5}
+.desk .big{margin:0;font:600 30px/1.25 var(--hand)}
+.desk .link{align-self:flex-end!important;min-height:44px;margin-bottom:-6px}
+/* 紙。左上の角を折る */
+.card,.list,.prefs,.notice,.sc-card,.spick,.scard,.sugg,.datebar,.brd-list,.brd-form,.compass-btn,.rawfold,.searchbar,.sum-banner,.lenprev{border-radius:var(--r)}
+.card,.sc-card,.notice{position:relative;padding:14px 15px 15px;--c:var(--accentText)}
+.view .card::before,.view .notice::before,.view .sc-card::before,.compass-btn::before,#home-sched .sc-card::before{content:"";position:absolute;left:0;top:0;border:7px solid;border-color:var(--c) transparent transparent var(--c)}
+.view .card .card::before,.refl-diary #today-card::before{display:none}
+#ch-card{--c:var(--stamp)} #hb-card,.hb-tr,.hb-list{--c:var(--leaf)} #home-sched .sc-card{--c:var(--brown)} #yd-card{--c:var(--brass)} #ly-card{--c:var(--brown)} #missing{--c:var(--sub)} .compass-btn{--c:var(--brass)}
+.spick,.scard,.sugg{border:0}
+/* 見出し：字間を空けた小さな英字をやめて、紙ごとの色で */
+.hb-lb,.sc-lb,.view .card h2,.view .card h2.accent{font-size:15px;font-weight:700;letter-spacing:0;color:var(--c,var(--accentText));line-height:1.6}
+.hb-lb span{font-size:12px;color:var(--sub)}
+.sc-card .sc-lb + .sc-lb,.sc-card .sc-lb[style*="margin-top"]{font-size:13px;color:var(--sub)}
+.bk-lb,.bk-kind{letter-spacing:0;font-size:12px}
+.label,.label.en{letter-spacing:0;font-size:13px;font-weight:700;color:var(--sub);padding:6px 5px 0}
+.eyebrow{font-size:12px;font-weight:400}
+.compass-btn b,.sc-ck em,.pr em,.wk-must b,.yd-l b,.bk-filter button,.seg2 button{letter-spacing:0}
+.row-between:has(>.hb-lb){align-items:center}
+.row-between>.link{min-height:36px;align-self:center}
+/* 自分の言葉は手書き文字 */
+.etext,#ly-body,#ai-summary,.item>.body,.ch-t,.yd-l,#refl-gci textarea,.gci-f textarea,.recv-text,.box span,.todo .tx,.recent .s,.vis-affirm,.morn-big,.fm-detail,.clover .leaf,.clover-root>div,.clover-core,.idea .ttl,.bk-memo,.bk-nx,.scard .sbody .body,#morn-action{font-family:var(--hand)}
+.etext,#ly-body,#ai-summary,.item>.body{font-size:calc(var(--fs) + 2px);line-height:1.9}
+#ly-body .empty,.item>.empty,.box b,.fm-detail b,.leaf b,.clover-root b,.clover-core b,.eblock .small,.yd-l b,.bk-nx b{font-family:var(--font)}
+.ch-t{font-size:22px;font-weight:600;line-height:1.55;margin:0;padding-bottom:4px;border-bottom:1px dashed var(--ctl)}
+.yd-l{font-size:16px} .todo .tx{font-size:17px;line-height:1.5} .recent .s{font-size:15px;color:var(--text)}
+.box{border-radius:0;background:var(--soft);border-top:1px dashed var(--ctl);border-bottom:1px dashed var(--ctl);padding:9px 12px}
+.box span{font-size:16px}
+/* 書く紙。罫線を引く */
+#entry{font:400 18px/36px var(--hand)!important;min-height:236px;padding:9px 15px 10px;color:var(--text);background-color:var(--card);background-image:linear-gradient(to bottom,transparent 35px,var(--line) 35px);background-size:100% 36px;background-position:0 7px;background-attachment:local;border-radius:0;display:block}
+#entry::placeholder{font-family:var(--font);font-size:15px;opacity:.85}
+#entry:focus-visible{outline-offset:-2px}
+.write-bar{gap:8px}
+/* 見出しの札：下線で今いる所を示す */
+.mode,.seg2,.fm-seg,.plan-mode,.vis-tabs{gap:0;padding:0;border-radius:0;background:var(--card)}
+.mode button,.seg2 button,.fm-seg button,.plan-mode button,.vis-tabs button{min-height:46px;border-radius:0;border-bottom:3px solid var(--line);background:none;font-size:14px;font-weight:400;color:var(--sub);padding:0 2px;white-space:nowrap}
+.mode button[aria-pressed="true"],.seg2 button[aria-pressed="true"],.fm-seg button[aria-pressed="true"],.plan-mode button[aria-pressed="true"],.vis-tabs button[aria-pressed="true"]{background:none;border-bottom-color:var(--stamp);color:var(--stamp);font-weight:700;box-shadow:none}
+.seg2 button[data-bside="work"][aria-pressed="true"]{border-color:var(--work);box-shadow:none} .seg2 button[data-bside="life"][aria-pressed="true"]{border-color:var(--life);box-shadow:none}
+#rv-mode{margin:-10px calc(-1*var(--side)) 0} #rv-mode button{font-size:13px}
+/* ボタンと欄 */
+.btn{min-height:50px}
+.btn.ghost{border:1px solid var(--ctl);background:var(--card)}
+.mic{border-radius:var(--pill);border:1px solid var(--ctl)}
+.mini,.chip,.pk,.date-input,.hb-chips button,.hb-tm input,.hb-form input,.gci-f textarea,.ntime-in,.ntime select,.ask-btns button,.pi-btn,.dict-row input,.fm-grid button,.bk-edit input,.bk-edit select,.vis-edit textarea,.morn-chips button,.bk-filter button,.ly-years button,.fm-hist .chips2 button{border-color:var(--ctl)}
+.mini{border-radius:var(--pill);padding:0 12px}
+.mini,.hb-min{min-height:38px}
+.rawfold{border:0;border-top:1px dashed var(--ctl);border-radius:0;padding:0 2px}
+.view>.rawfold,.view .view>.rawfold{border:0;background:var(--card);padding:0 15px}
+.searchbar{border-color:var(--ctl)}
+.mlabel,.bk-act,.bk-nx,.bk-edit,.fm-detail,.mc-detail{border-radius:var(--r)}
+/* 判子：やった日は二重丸、最低ラインは三角 */
+.hb-box,.hb-box.on{width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--stamp)}
+.hb-box.y{color:var(--brass)}
+.hb-box::before{content:"";position:absolute;inset:4px;border:1.5px dashed var(--ctl);border-radius:50%}
+.hb-box.on::before{display:none}
+.hb-box.on::after,.hb-box.on.min::after{content:"";position:absolute;inset:0;width:auto;height:auto;border:0;transform:none;background:currentColor;-webkit-mask:var(--maru) center/contain no-repeat;mask:var(--maru) center/contain no-repeat;animation:stamp .28s cubic-bezier(.2,1.4,.4,1)}
+.hb-box.on.min{opacity:1} .hb-box.on.min::after{-webkit-mask-image:var(--sankaku);mask-image:var(--sankaku)}
+.hb-box.on.b,.hb-box.on.y{background:none}
+@keyframes stamp{from{transform:scale(1.7) rotate(-14deg);opacity:0}}
+.hb-row{gap:10px;padding:7px 0}
+.hb-nm i.b,.hb-li b i.b,.hb-c.b.f,.hb-lg i.b.f{background:var(--stamp)} .hb-nm i.y,.hb-li b i.y,.hb-c.y.f,.hb-lg i.y.f{background:var(--brass)}
+.hb-c.b.m,.hb-lg i.b.m{background:color-mix(in srgb,var(--stamp) 38%,var(--card))} .hb-c.y.m{background:color-mix(in srgb,var(--brass) 38%,var(--card))}
+.hb-c,.hb-lg i{border-radius:50%}
+/* 予定とTODOのチェックは、赤ペンで入れる */
+.sc-ck i{border:1.5px solid var(--ctl);border-radius:2px}
+.sc-ck.on i{background:none;border-color:var(--ctl)}
+.sc-ck.on i::after,.todo input:checked::after{content:"";position:absolute;left:-1px;top:-8px;width:26px;height:26px;border:0;transform:none;background:var(--stamp);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
+.todo input[type="checkbox"]{-webkit-appearance:none;appearance:none;position:relative;width:20px;height:20px;border:1.5px solid var(--ctl);border-radius:2px;background:none;margin:3px 0 0}
+.todo{padding:12px 15px}
+.due{border-radius:var(--pill)} .due.today{background:var(--stamp);border-color:var(--stamp);color:var(--card)}
+/* 予定は左の線をやめて、付箋のように全体を塗る */
+.pr,.tl-ev{border-left:0;border-radius:2px;background:color-mix(in srgb,var(--sub) 14%,var(--card))}
+.pr{padding-left:8px} .pr.w,.tl-ev.w{background:color-mix(in srgb,var(--work) 19%,var(--card))} .pr.l,.tl-ev.l{background:color-mix(in srgb,var(--life) 17%,var(--card))} .pr.g,.tl-ev.g{background:color-mix(in srgb,var(--gcal) 19%,var(--card))}
+.brd-list.w .brd-row,.brd-list.l .brd-row{box-shadow:none}
+.sc-ck em,.pr em{border:0;padding:0 2px;font-size:11px}
+.plan-days button{border:0;border-radius:var(--r)} .plan-days button:first-child span,.plan-days button:first-child b{color:var(--brick)} .plan-days button:last-child span,.plan-days button:last-child b{color:var(--work)}
+.plan-days button[aria-pressed="true"] span,.plan-days button[aria-pressed="true"] b{color:inherit}
+.wk-day.today{border:0;box-shadow:inset 0 0 0 2px var(--stamp)} .wk-head em{background:var(--stamp);color:var(--card);border-radius:2px}
+.mo-c.today b{background:var(--stamp);color:var(--card)} .mo-e{border-radius:1px}
+.plan{padding-left:max(var(--side),env(safe-area-inset-left,0px));padding-right:max(var(--side),env(safe-area-inset-right,0px))}
+.plan .morn-body{gap:10px}
+.plan.as-tab .plan-top{padding-top:0;border-bottom:0;max-width:none;gap:10px}
+.plan.as-tab .plan-row{margin:0 calc(-1*var(--side));padding-top:env(safe-area-inset-top,0px);min-height:52px;background:var(--accent);color:var(--onAccent)}
+.plan.as-tab .plan-row .mini{border:0;background:none;color:inherit;font-size:24px;min-width:44px;min-height:44px;justify-content:center}
+.plan.as-tab .plan-row b small,.plan.as-tab .plan-row .bell{color:inherit} .plan.as-tab .plan-row .bell{top:auto;bottom:4px;transform:none;padding:11px;right:2px}
+.plan.as-tab .plan-mode,.plan.as-tab .plan-days,.plan.as-tab .plan-body{max-width:760px;width:100%;margin-inline:auto}
+.plan-brd,.mc-strip,.ntc-list,.pi-grp{border-radius:var(--r)} .plan-brd{border:0}
+.pinfo{border-radius:var(--r) var(--r) 0 0} .ask,.upd{border-radius:max(6px,var(--r))}
+/* 羅針盤の入口 */
+.compass-btn{position:relative;background:var(--card);color:var(--text);padding:9px 14px 9px 12px}
+.compass-btn .cb-icon{width:58px;height:58px;border:0} .compass-btn b{font-size:16px} .compass-btn small{opacity:1;color:var(--sub);white-space:normal}
+.morn-dots i.on{background:var(--stamp)} .morn-big{border-radius:var(--r);font-size:24px;font-weight:600}
+.clover .leaf{font-size:15px} .fm-detail{font-size:16px}
+/* 調子は、日記のお天気の印で */
+.moods{gap:0;background:var(--card);padding:8px 4px 9px;border-radius:var(--r)}
+.moods button{border:0;background:none;min-height:70px;color:var(--sub);gap:1px;padding:2px 0} .moods button b{display:block;line-height:0} .moods button small{font-size:12px;color:inherit}
+.moods button[aria-pressed="true"]{background:none;color:var(--stamp);font-weight:700} .moods button[aria-pressed="true"] small{color:inherit} .moods button[aria-pressed="true"] svg{animation:stamp .28s cubic-bezier(.2,1.4,.4,1)}
+.tenki{display:inline-block;vertical-align:-6px} .moodv{color:var(--stamp);font-size:12px;white-space:nowrap}
+/* 何年前の今日：古い年ほど、紙が焼けて見える */
+:root:not([data-dark]) #ly-card{background:color-mix(in srgb,#EBD3A0 calc(var(--age,0)*1%),var(--card))}
+.ly-years button{border-radius:var(--pill);min-height:38px} .ly-years button[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:var(--card)}
+/* カレンダー：書いた日に朱の丸 */
+.cal-grid button{border-radius:0} .cal-grid button.has{background:none;color:var(--text);font-weight:700}
+.cal-grid button.has::after{content:"";position:absolute;inset:3px;background:var(--stamp);opacity:.75;-webkit-mask:var(--wa) center/contain no-repeat;mask:var(--wa) center/contain no-repeat}
+.cal-grid button.today{box-shadow:none;background:color-mix(in srgb,var(--brass) 28%,var(--card))} .cal-grid button.pick{outline:2px solid var(--accentText);outline-offset:-2px}
+.cal-legend i.wa{border-radius:0;background:var(--stamp);-webkit-mask:var(--wa) center/contain no-repeat;mask:var(--wa) center/contain no-repeat} .cal-legend i.kyo{border-radius:0;background:color-mix(in srgb,var(--brass) 28%,var(--card))}
+/* 下の札：今いる所を丸ごと塗る */
+nav.tabs{background:var(--card);padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+nav.tabs button{min-height:54px;margin:0 3px;border-radius:max(8px,var(--r));--n:var(--accent)}
+nav.tabs [data-view="review"]{--n:#3F6B3A} nav.tabs [data-view="sched"]{--n:#8A5618} nav.tabs [data-view="todo"]{--n:#A84535} nav.tabs [data-view="prefs"]{--n:#566072}
+nav.tabs button[aria-current="page"]{background:var(--n);color:#fff} nav.tabs button[data-view="today"][aria-current="page"]{color:var(--onAccent)}
+nav.tabs svg{stroke-width:1.7}
+.login-box h1{font-family:var(--hand);font-weight:600;text-align:center} .login .nib{display:block;margin:0 auto}
+.item{padding:13px 15px} .recent{padding:11px 15px;grid-template-columns:58px minmax(0,1fr)} .item .year{font-size:16px;color:var(--brown)}
+.todo-opts{flex-wrap:wrap} .todo-opts label{flex:none} .todo-opts>span{flex:1 1 100%;font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sc-t{grid-template-columns:62px minmax(0,1fr)} .sc-t .tm,.wk-row .tm,.sc-t .tm small,.wk-row .tm small{white-space:nowrap;line-height:1.35} .wk-row .tm{width:58px}
+#todo-scan-status:empty,#todo-sugg:empty,#save-status:empty,#hand-add-status:empty{display:none}
+#plan-body .sc-card::before,#vis-body .sc-card::before{content:"";position:absolute;left:0;top:0;border:7px solid;border-color:var(--brown) transparent transparent var(--brown)} #plan-body .sc-lb,#vis-body .sc-lb{color:var(--brown)}
+.morn .card h2,.morn .card h2.accent{font-size:15px;color:var(--c)}
+.gci-f textarea{overflow:hidden} .gci-f textarea,.fm-grid button,.vis-edit textarea,.hb-tm input,.hb-form input,.pi-row input[type="time"],.ask-btns button,.pi-btn,.cal-grid button,.bk-edit input,.bk-edit select,.ve-lab{border-radius:max(3px,calc(var(--r) - 4px))}
+.clover{gap:6px} .clover .leaf,.clover .leaf:nth-child(n){background:var(--card);border-radius:var(--r)} .clover-root>div{border-color:var(--ctl);border-radius:var(--r)} .fm-detail{background:var(--card)}
+.fm-title .head{font-family:var(--hand);font-size:20px;font-weight:600}
+:root[data-dark] .view>.head,:root[data-dark] .plan.as-tab .plan-row{background:var(--soft);color:var(--text)} :root[data-dark] .view>.head{box-shadow:0 0 0 100vmax var(--soft)}
+/* 真ん中の「書く」と、左上の歯車 */
+nav.tabs [hidden]{display:none}
+nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentText);font-weight:700}
+.write-go #nib-write{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px var(--card);display:grid;place-items:center;--navy:#283457}
+.write-go #nib-write svg{display:block} .write-go:active #nib-write{transform:translateX(-50%) scale(.93)}
+.gear{grid-column:1;grid-row:1;justify-self:center;border:0;background:none;color:inherit;padding:10px;line-height:0;min-width:44px;min-height:44px}
+/* 絵の上で動くもの */
+#desk-pic{position:relative;overflow:hidden} .desk svg.live{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.wrote{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset 1.6s ease .5s} #desk-pic.done .wrote{stroke-dashoffset:0}
+.fall{animation:fall 9s linear infinite} .fall.ame{animation-timing-function:linear}
+@keyframes fall{from{transform:translate(9px,-92px)}50%{transform:translate(-5px,2px)}to{transform:translate(4px,96px)}}
+.fall.ame{animation-name:ame} @keyframes ame{from{transform:translate(18px,-92px)}to{transform:translate(-18px,96px)}}
+.star{animation:star 3.6s ease-in-out infinite} @keyframes star{50%{opacity:.25}}
+.yuge{animation:yuge 4.2s ease-in-out infinite} .yuge.b{animation-delay:-2s} @keyframes yuge{0%{opacity:0;transform:translateY(7px)}45%{opacity:.85}100%{opacity:0;transform:translateY(-7px)}}
+.tail{transform-origin:184px 116px;animation:tail 5s ease-in-out infinite} @keyframes tail{0%,60%,100%{transform:rotate(0)}72%{transform:rotate(-13deg)}84%{transform:rotate(7deg)}}
+/* 書いた日の印 */
+#week{padding:2px 9px 10px} .wk7{display:grid;grid-template-columns:repeat(7,1fr)}
+.wk7 button{position:relative;border:0;background:none;color:var(--sub);font:inherit;padding:0;min-height:58px;display:grid;justify-items:center;align-content:start}
+.wk7 small{font-size:11px;line-height:18px} .wk7 b{width:36px;height:36px;font-size:14px;line-height:36px;font-weight:400;text-align:center}
+.wk7 .w b{color:var(--text);font-weight:700} .wk7 .w::after{content:"";position:absolute;top:18px;left:50%;width:36px;height:36px;margin-left:-18px;background:var(--stamp);-webkit-mask:var(--wa) center/contain no-repeat;mask:var(--wa) center/contain no-repeat}
+.wk7 .sel small{color:var(--stamp);font-weight:700}
+.run{margin:2px 6px 0;font-size:13px;color:var(--sub)} .run b{font:600 20px/1 var(--hand);color:var(--stamp);margin-right:2px}
+.hanko{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;color:var(--stamp);font-family:var(--hand)}
+.hanko svg{transform:rotate(-9deg);animation:hanko 1.15s both} @keyframes hanko{0%{transform:rotate(-20deg) scale(2);opacity:0}16%{transform:rotate(-9deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.empty-art{background:var(--card);padding:22px 15px 20px;text-align:center} .empty-art svg{display:block;margin:0 auto 8px} :root[data-dark] .empty-art g{stroke:#cfc3b2}
+.bk-filter button,.recv button{border-radius:var(--pill)}
+</style>
 
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="te" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="nijimi" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="s"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 .75 0 0 -.26" result="w"/><feComposite in="w" in2="s" operator="in" result="t"/><feMerge><feMergeNode in="s"/><feMergeNode in="t"/></feMerge></filter></defs></svg>
 <div id="login" class="login" hidden>
   <div class="login-box">
-    <h1>JOURNAL</h1>
+    <span id="nib-login"></span><h1>JOURNAL</h1>
     <p class="small" id="login-note">合言葉を入れてください。初めてのときは、ここで決めた言葉がそのまま合言葉になります。</p>
     <input type="password" id="login-pass" class="date-input" placeholder="合言葉" autocomplete="current-password">
     <button class="btn" id="login-go" type="button">開く</button>
@@ -854,17 +1028,12 @@ nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
 
 <!-- 今日を書く -->
 <section id="v-today" class="view">
-  <div class="head">
-    <div class="row-between" style="align-items:center"><div class="eyebrow" id="t-eyebrow"></div><button type="button" class="bell" id="bell-btn" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
-    <div class="row-between" style="align-items:center">
-      <h1 id="t-date"></h1>
-      <button class="link" id="w-change" type="button" style="align-self:center">別の日の分を書く</button>
-    </div>
-  </div>
+  <div class="head"><button type="button" class="gear" data-gear aria-label="設定"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.800a3.200 3.200 0 1 0 .1 0M12 2.500v3M12 18.500v3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M2.500 12h3M18.500 12h3M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg></button><h1>JOURNAL</h1><button type="button" class="bell" id="bell-btn" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
+  <div class="desk"><div id="desk-pic"></div><div class="day"><div><div class="eyebrow" id="t-eyebrow"></div><div class="big" id="t-date" role="heading" aria-level="2"></div></div><button class="link" id="w-change" type="button">別の日の分を書く</button></div><div id="week"></div></div>
   <article class="card ch-card" id="ch-card" hidden></article>
   <article class="card hb-card" id="hb-card" hidden></article>
   <article class="card gci-card" id="gci-card" hidden></article>
-  <div class="vis-open-row"><button type="button" class="compass-btn" id="vis-open"><span class="cb-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z"/><path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21"/></svg></span><span class="cb-text"><b>MY COMPASS</b><small id="vis-streak">今日の方角を確かめる</small></span><svg class="cb-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="vis-open-row"><button type="button" class="compass-btn" id="vis-open"><span class="cb-icon" id="nib-compass"></span><span class="cb-text"><b>MY COMPASS</b><small id="vis-streak">今日の方角を確かめる</small></span><svg class="cb-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <div id="home-sched" hidden></div>
   <div class="notice" id="w-panel" hidden>
     <div class="group">
@@ -892,7 +1061,7 @@ nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
   </article>
 
   <div class="group" id="mood-group">
-    <div class="label en" id="mood-label">TODAY'S CONDITION</div>
+    <div class="label en" id="mood-label">今日の調子</div>
     <div class="moods" id="mood" role="group" aria-labelledby="mood-label"></div>
   </div>
 
@@ -902,7 +1071,7 @@ nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
       <button type="button" data-mode="idea" aria-pressed="false">IDEA</button>
       <button type="button" data-mode="book" aria-pressed="false">BOOK</button>
     </div>
-    <label class="label en" for="entry" id="entry-label">TODAY'S JOURNAL</label>
+    <label class="label en" for="entry" id="entry-label">今日の日記</label>
     <textarea id="entry" placeholder="思いついた順でかまいません"></textarea>
     <div class="write-bar"><button type="button" class="mic" id="mic" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><span>話して書く</span></button><button class="btn" id="save" type="button">記録する</button></div>
     <div class="mic-row"><span class="mic-status" id="mic-status" role="status"></span><span class="wcount" id="wcount" aria-live="off"></span></div>
@@ -943,7 +1112,7 @@ nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
 
 <!-- 振り返り -->
 <section id="v-review" class="view" hidden>
-  <div class="head head-b"><h1>振り返り</h1><button type="button" class="bell" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
+  <div class="head head-b"><button type="button" class="gear" data-gear aria-label="設定"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.800a3.200 3.200 0 1 0 .1 0M12 2.500v3M12 18.500v3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M2.500 12h3M18.500 12h3M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg></button><h1>振り返り</h1><button type="button" class="bell" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
   <div class="mode" role="group" aria-label="振り返りの種類" id="rv-mode">
     <button type="button" data-rv="years" aria-pressed="true">日記</button>
     <button type="button" data-rv="sum" aria-pressed="false">まとめ</button>
@@ -958,8 +1127,8 @@ nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
     <div class="cal">
       <div class="cal-head"><button class="icon-btn" id="cal-prev" type="button" aria-label="前の月">‹</button><b id="cal-label"></b><button class="icon-btn" id="cal-next" type="button" aria-label="次の月">›</button></div>
       <div class="cal-grid" id="cal-grid"></div>
-      <div class="cal-legend"><span><i style="background:var(--accent)"></i>記録あり</span><span><i style="box-shadow:inset 0 0 0 2px var(--accent)"></i>今日</span></div>
-      <div class="small" id="cal-note">紺の日に記録があります。押すと、その日の記録が下に出ます。</div>
+      <div class="cal-legend"><span><i class="wa"></i>書いた日</span><span><i class="kyo"></i>今日</span></div>
+      <div class="small" id="cal-note">赤い丸の日に記録があります。押すと、その日の記録が下に出ます。</div>
       <button class="btn ghost" id="cal-write" type="button" hidden></button>
     </div>
   </details>
@@ -1016,7 +1185,7 @@ nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
 
 <!-- TODO -->
 <section id="v-todo" class="view" hidden>
-  <div class="head head-b"><h1>TODO</h1><button type="button" class="bell" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
+  <div class="head head-b"><button type="button" class="gear" data-gear aria-label="設定"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.800a3.200 3.200 0 1 0 .1 0M12 2.500v3M12 18.500v3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M2.500 12h3M18.500 12h3M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg></button><h1>TODO</h1><button type="button" class="bell" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
   <div class="group">
     <label class="label" for="todo-in">TODOを追加</label>
     <div class="todo-add"><input id="todo-in" class="date-input" type="text" placeholder="やることを書く" enterkeyhint="done"><button class="btn" id="todo-add" type="button">追加</button></div>
@@ -1158,11 +1327,12 @@ nav.tabs button[aria-current="page"]{color:var(--accentText);font-weight:700}
 </div>
 
 <nav class="tabs" aria-label="画面切り替え">
-  <button type="button" data-view="today" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>今日を書く</button>
-  <button type="button" data-view="review"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>振り返り</button>
-  <button type="button" data-view="sched"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>予定<i class="tab-dot" id="mc-dot" hidden></i></button>
-  <button type="button" data-view="todo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>TODO</button>
-  <button type="button" data-view="prefs"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>設定</button>
+  <button type="button" data-view="today" aria-current="page"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.500l1.500-12q4-1.300 7.500 1 3.500-2.300 7.500-1l1.500 12q-5-1.200-9 1-4-2.200-9-1zM12 7.500v12M6.700 10.500q1.700-.3 3 .3M14.500 10.800q1.500-.6 3-.3"/></svg>今日</button>
+  <button type="button" data-view="review"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500q8-.8 16 0 .7 7 0 14.500-8 .8-16 0-.7-7 0-14.500zM4 10q8-.6 16 0M8 3v4M16 3v4M14.500 13.200a2 2 0 1 0 .6 3.200"/></svg>振り返り</button>
+  <button type="button" id="write-go" class="write-go"><span id="nib-write"></span>書く</button>
+  <button type="button" data-view="sched"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 3.500a8.600 8.600 0 1 0 5 1.800M12 7.500q.3 2.500 0 5l3.500 2.200"/></svg>予定<i class="tab-dot" id="mc-dot" hidden></i></button>
+  <button type="button" data-view="todo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11q.4 5-.3 9-8 .8-15.500 0-.7-7.500 0-15 6-.7 11-.3M8 11.500q2.500 1.500 4 4.500 3-7.500 9-12"/></svg>TODO</button>
+  <button type="button" data-view="prefs" hidden>設定</button>
 </nav>
 
 <script src="config.js"></script>
@@ -1342,6 +1512,7 @@ const ls = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e
 
 /* ---------- 見た目の選択肢 ---------- */
 const BGS = {
+  cho:{label:"帳面",bg:"#E2E7E1",card:"#FFFFFF",soft:"#F1F4EF",text:"#2C384C",sub:"#566274",line:"#D6DDD8",bar:"#FFFFFF",dark:false},
   white:{label:"白",bg:"#F2F2F7",card:"#FFFFFF",soft:"#F4F4F8",text:"#1C1C1E",sub:"#6C6C70",line:"#D8D8DC",bar:"#F9F9FB",dark:false},
   kinari:{label:"生成り",bg:"#F4F0E7",card:"#FFFDF8",soft:"#F7F3EA",text:"#2A2723",sub:"#6B655B",line:"#E0D9CB",bar:"#F8F5EE",dark:false},
   gray:{label:"薄い灰",bg:"#E8E8E6",card:"#F7F7F5",soft:"#EFEFED",text:"#222222",sub:"#5F5F5C",line:"#D2D2CF",bar:"#EFEFED",dark:false},
@@ -1385,12 +1556,13 @@ const FONTS = [
   }}
 ];
 const ALLF = {}; FONTS.forEach((g) => Object.assign(ALLF, g.items));
-const SHAPES = {sharp:{label:"角ばる",r:4,pill:6}, mid:{label:"標準",r:14,pill:30}, round:{label:"まるい",r:24,pill:30}};
+const SHAPES = {sharp:{label:"紙の角",r:0,pill:4}, mid:{label:"標準",r:14,pill:30}, round:{label:"まるい",r:24,pill:30}};
 const SIZES = {s:{label:"小さめ",fs:14}, m:{label:"標準",fs:15}, l:{label:"大きめ",fs:17}};
 const LEN_STEPS = ["auto","100","150","200","250","300","400"];
-const DEFAULTS = {nTodoOn:true, nMorning:6, nNight:21, nMorningOn:true, nNightOn:true, nWeekOn:true, nMonthOn:true, nSched:"6:00", nSchedOn:true, nDoneOn:true, nPre:10, nPreOn:true, bg:"sky", color:"kon", shade:3, font:"noto", shape:"mid", size:"m", len:"auto", lenV:2, auto:true, showHand:false};
+const DEFAULTS = {nTodoOn:true, nMorning:6, nNight:21, nMorningOn:true, nNightOn:true, nWeekOn:true, nMonthOn:true, nSched:"6:00", nSchedOn:true, nDoneOn:true, nPre:10, nPreOn:true, bg:"cho", color:"kon", shade:3, font:"biz", shape:"sharp", size:"m", len:"auto", lenV:2, auto:true, showHand:false};
 function fixPrefs(p){
   const o = Object.assign({}, DEFAULTS, p || {});
+  if (o.lookV !== 2){ if (o.bg === "sky") o.bg = "cho"; if (o.font === "noto") o.font = "biz"; if (o.shape === "mid") o.shape = "sharp"; o.lookV = 2; }   // 2026年12月の仕立て直し
   if (o.lenV !== 2){ o.len = "auto"; o.lenV = 2; }
   o.len = ({short:"100", mid:"200", long:"300"})[o.len] || String(o.len);
   if (LEN_STEPS.indexOf(o.len) < 0) o.len = "auto";
@@ -1430,33 +1602,140 @@ function applyTheme(){
   set("--r", sh.r + "px"); set("--pill", sh.pill + "px"); set("--fs", sz.fs + "px");
   set("--font", f.css + ",-apple-system,'Hiragino Sans',sans-serif"); set("--titleWeight", String(f.tw));
   r.colorScheme = t.dark ? "dark" : "light";
+  document.documentElement.toggleAttribute("data-dark", t.dark);
+  document.querySelector('meta[name="theme-color"]').content = t.bg;
 }
 applyTheme();
 
+/* ---------- 絵の部品（手描きの線は、フィルターでわずかに揺らす） ---------- */
+// ペン先の羅針盤。アプリのアイコンと同じ形
+function nibMark(size, line){
+  const c = line || "#8a6a24";
+  return '<svg class="nib" width="' + size + '" height="' + size + '" viewBox="0 0 60 60" aria-hidden="true"><g filter="url(#te)" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="30" r="25" fill="none" stroke="' + c + '" stroke-width="2"/><path d="M30 8v4M30 48v4M8 30h4M48 30h4" stroke="' + c + '" stroke-width="1.8"/>'
+    + '<path d="M46 13c-9 2-18 8-21 15l7 7c7-4 12-12 14-22z" fill="#e2bd66" stroke="' + c + '" stroke-width="1.6"/><path d="M24 29l7 7-3 3-7-7zM21 33L14 46l13-7" fill="#c99a3d" stroke="' + c + '" stroke-width="1.6"/><path d="M46 13L33 26" stroke="' + c + '" stroke-width="1.3"/><circle cx="32.500" cy="26.500" r="1.900" fill="' + c + '"/></g></svg>';
+}
+// 調子を表すお天気の印（1 雨 〜 5 日本晴れ）
+const MOOD_L = ["しんどい", "いまいち", "ふつう", "よい", "最高"];
+function tenki(n, size){
+  const cloud = 'M12 31c-6-1-6-10 1-10 1-9 14-11 17-3 8-2 11 11 3 13z', sun = (x, y, r, k) => { let s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; for (let i = 0; i < k; i++){ const a = i * 2 * Math.PI / k, p = (q) => (x + Math.cos(a) * q).toFixed(1) + " " + (y + Math.sin(a) * q).toFixed(1); s += '<path d="M' + p(r + 4) + 'L' + p(r + 8) + '"/>'; } return s; };
+  const g = {1: '<path d="' + cloud + '"/><path d="M15 36l-2 6M24 36l-2 6M33 36l-2 6"/>', 2: '<path d="' + cloud + '" transform="translate(1 5)"/>', 3: '<path d="M29 14a8 8 0 1 1 9 11M33 3v3M43 8l-2 2M46 18h-3"/><path d="' + cloud + '" transform="translate(-1 9)"/>', 4: sun(24, 24, 9, 8), 5: sun(24, 24, 10, 12) + '<path d="M20 26q4 4 8 0M20.500 21v1M27.500 21v1"/>'}[n];
+  return g ? '<svg class="tenki" width="' + size + '" height="' + size + '" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#te)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' + g + '</g></svg>' : "";
+}
+const moodHtml = (n) => typeof n === "number" ? '<span class="moodv">' + tenki(n, 22) + ' ' + (MOOD_L[n - 1] || n) + '</span>' : "";
+// 机と窓の絵。外の景色と机の上のものは月ごと、空は時間ごとに変わる
+const SKY = {day: ["#b9d8e4", "#dfeaec"], dusk: ["#8f8fb8", "#f0b48c"], night: ["#33406b", "#596a96"]};
+const OUT = {
+  huyu: '<path d="M30 40q40 10 74 2M62 44q8-14 20-18M84 45q10 8 24 8" stroke="#7b6557" stroke-width="3" fill="none"/>',
+  haru: '<path d="M30 38q46 14 92 0M70 44q10-12 26-14" stroke="#7b6557" stroke-width="3.500" fill="none"/><g fill="#f1b8c4"><circle cx="50" cy="40" r="9"/><circle cx="72" cy="50" r="10"/><circle cx="96" cy="31" r="10"/><circle cx="118" cy="40" r="9"/><circle cx="90" cy="46" r="7"/></g>',
+  midori: '<path d="M30 36q46 14 88 0" stroke="#7b6557" stroke-width="3.500" fill="none"/><g fill="#86ad77"><ellipse cx="50" cy="42" rx="13" ry="9"/><ellipse cx="76" cy="50" rx="15" ry="9"/><ellipse cx="102" cy="36" rx="15" ry="10"/><ellipse cx="122" cy="46" rx="9" ry="6"/></g>',
+  ame: '',
+  natsu: '<path d="M96 96c-20 0-20-22-2-24 0-20 26-28 38-14 12-12 34-2 32 14 18 0 18 24 0 24z" fill="#fff"/>',
+  aki: '<path d="M30 38q46 14 92 0M70 44q10-12 26-14" stroke="#7b6557" stroke-width="3.500" fill="none"/><g fill="#d9793f"><circle cx="50" cy="42" r="10"/><circle cx="96" cy="32" r="11"/><circle cx="118" cy="42" r="8"/></g><g fill="#e3ac4b"><circle cx="74" cy="50" r="10"/></g>'
+};
+// 机の上の季節のもの（中心は x=62, 底は y=184）
+const vase = '<path d="M54 160h16l3 14q-1 10-11 10t-11-10z" fill="#8fa9bd"/><path d="M62 160V138M62 148l-10-10M62 146l11-12" stroke="#6b8a5c" fill="none" stroke-width="2.200"/>';
+const flowers = (c, d) => '<g fill="' + c + '"><circle cx="62" cy="134" r="8"/><circle cx="50" cy="137" r="7"/><circle cx="74" cy="133" r="7"/></g><g fill="' + d + '"><circle cx="62" cy="134" r="2.200"/><circle cx="50" cy="137" r="2"/><circle cx="74" cy="133" r="2"/></g>';
+const ITEM = {
+  1: ["鏡もち", '<path d="M42 178h40l4 7H38z" fill="#c98a55"/><ellipse cx="62" cy="171" rx="20" ry="9" fill="#fffaf0"/><ellipse cx="62" cy="159" rx="14" ry="7" fill="#fffaf0"/><circle cx="62" cy="148" r="6.500" fill="#ee9a3a"/><path d="M62 142q5-7 9-4" stroke="#5f8a51" fill="none" stroke-width="2.500"/>'],
+  2: ["節分の豆", '<path d="M42 162h40v22H42z" fill="#dcb27c"/><path d="M42 162q20-14 40 0z" fill="#ecd59c"/><g fill="#d8b867"><circle cx="54" cy="158" r="3"/><circle cx="63" cy="155" r="3"/><circle cx="71" cy="159" r="3"/></g>'],
+  3: ["桃の花", vase + flowers("#f0a5b6", "#fff3cf")], 4: ["桜の枝", vase + flowers("#f7cdd6", "#d98a9b")],
+  5: ["柏もち", '<ellipse cx="62" cy="180" rx="27" ry="5" fill="#8fa9bd"/><path d="M40 176q3-20 24-19 18 2 20 18-22 7-44 1z" fill="#7fa56b"/><path d="M52 174q4-11 14-11 10 2 12 11z" fill="#fffaf0"/>'],
+  6: ["あじさい", vase + '<g fill="#8d9fd0"><circle cx="62" cy="130" r="8"/><circle cx="52" cy="135" r="8"/><circle cx="73" cy="135" r="8"/><circle cx="62" cy="140" r="8"/></g><g fill="#b7a5d6"><circle cx="57" cy="129" r="4"/><circle cx="69" cy="131" r="4"/><circle cx="60" cy="138" r="4"/></g>'],
+  7: ["朝顔", vase + flowers("#6f7fc4", "#fff")],
+  8: ["すいか", '<path d="M36 160q26 38 54 0z" fill="#5f8a51"/><path d="M41 160q21 29 44 0z" fill="#e0604d"/><g fill="#3a2f2a"><circle cx="54" cy="165" r="1.500"/><circle cx="63" cy="169" r="1.500"/><circle cx="72" cy="165" r="1.500"/></g>'],
+  9: ["月見だんご", '<path d="M42 175h40l-4 10H46z" fill="#dcb27c"/><g fill="#fffaf0"><circle cx="50" cy="169" r="7"/><circle cx="62" cy="169" r="7"/><circle cx="74" cy="169" r="7"/><circle cx="56" cy="158" r="7"/><circle cx="68" cy="158" r="7"/><circle cx="62" cy="148" r="7"/></g>'],
+  10: ["柿", '<path d="M42 170q0-14 20-14t20 14q-2 15-20 15t-20-15z" fill="#e08a3c"/><path d="M50 157q12-6 24 0l-8 3-4 4-4-4zM62 156v-6" fill="#6b8a5c"/>'],
+  11: ["もみじ", vase + flowers("#d9603f", "#e3ac4b")],
+  12: ["みかん", '<ellipse cx="62" cy="181" rx="29" ry="4.500" fill="#b98955"/><g fill="#f0a03c"><circle cx="49" cy="170" r="10"/><circle cx="74" cy="170" r="10"/><circle cx="62" cy="156" r="10"/></g><path d="M62 147q5-5 9-3M49 161q4-4 7-2" stroke="#5f8a51" stroke-width="2.200" fill="none"/>'],
+  xmas: ["小さなツリー", '<path d="M56 176h12v9H56z" fill="#a8683d"/><path d="M62 124l22 52H40z" fill="#4f7d55"/><path d="M62 117l2.500 5.500 6 .5-4.500 4 1.500 6-5.500-3-5.500 3 1.500-6-4.500-4 6-.5z" fill="#eebf4d"/><g fill="#d9603f"><circle cx="56" cy="152" r="3"/><circle cx="70" cy="164" r="3"/><circle cx="51" cy="169" r="3"/></g><g fill="#f4dc8c"><circle cx="66" cy="145" r="2.500"/><circle cx="60" cy="166" r="2.500"/></g>']
+};
+function deskSvg(ds, hour){
+  const m = Number(ds.slice(5, 7)), d = Number(ds.slice(8)), t = hour >= 18 || hour < 5 ? "night" : hour >= 16 ? "dusk" : "day", s = m === 6 && t === "day" ? ["#b3bfc9", "#d8dfe0"] : SKY[t], nt = t === "night";
+  const it = m === 12 && d >= 10 && d <= 25 ? ITEM.xmas : ITEM[m], out = OUT[m === 12 || m < 3 ? "huyu" : m < 5 ? "haru" : m === 5 ? "midori" : m === 6 ? "ame" : m < 9 ? "natsu" : "aki"];
+  const ink = 'fill="none" stroke="#5e4c40" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"';
+  return '<svg class="pic" viewBox="0 0 375 214" preserveAspectRatio="xMidYMid slice" role="img" aria-label="窓辺の机の絵。机の上に、開いた日記帳と' + it[0] + '">'
+    + '<defs><linearGradient id="dkSky" x2="0" y2="1"><stop offset="0" stop-color="' + s[0] + '"/><stop offset="1" stop-color="' + s[1] + '"/></linearGradient><clipPath id="dkWin"><path d="M30 20h188v94H30z"/></clipPath></defs>'
+    + '<g filter="url(#nijimi)"><path d="M-12-12h400v240H-12z" fill="' + (nt ? "#cdbb9c" : "#efe5cf") + '"/>' + (nt ? '<circle cx="304" cy="112" r="92" fill="#f7e2a8" opacity=".75"/>' : '') + '</g>'
+    + '<g clip-path="url(#dkWin)"><g filter="url(#nijimi)"><path d="M20 10h208v114H20z" fill="url(#dkSky)"/>' + (m === 6 && !nt ? '' : t === "day" ? '<circle cx="190" cy="44" r="11" fill="#f6d77e"/>' : nt ? '<path d="M188 32a13 13 0 1 0 9 21 12 12 0 0 1-9-21z" fill="#fff0c4"/>' : '<circle cx="176" cy="88" r="13" fill="#f7cf8a"/>')
+    + '<path d="M20 100q34-20 72-6t62-6 74 6v34H20z" fill="' + (nt ? "#3f5560" : m < 3 || m === 12 ? "#dfe5e4" : "#a9c19a") + '"/>' + (nt && out === OUT.natsu ? "" : out) + '</g></g>'
+    + '<g filter="url(#nijimi)"><path d="M-12 162h400v64H-12z" fill="#c89a68"/><path d="M-12 162h400v7H-12z" fill="#b48453"/><path d="M252 70h100v7H252z" fill="#b48453"/><path d="M260 34h12v36h-12z" fill="#7f9a86"/><path d="M273 28h10v42h-10z" fill="#b5604b"/><path d="M284 38h13v32h-13z" fill="#3d5179"/><path d="M299 33l10-2 6 38-10 1z" fill="#d9b25c"/><path d="M326 52h16l-2 18h-12z" fill="#e6ddd0"/><path d="M334 52q-9-14-3-22M335 52q8-12 9-20" stroke="#6b8a5c" stroke-width="4" fill="none"/>'
+    + '<path d="M278 104l26-14 14 24-30 8z" fill="#3d5179"/><path d="M298 116l22 52M312 172h26" stroke="#8a6a24" stroke-width="4" fill="none"/>'
+    + '<path d="M118 194l14-27q28-6 51 3 24-9 52-3l14 27q-34-6-66 3-33-9-65-3z" fill="#fffdf6"/><path d="M113 199l5-6q32-6 65 4 33-10 66-4l5 6q-37-5-71 5-34-10-70-5z" fill="#33466f"/>'
+    + '<path d="M270 172h27v17q-2 7-13 7t-14-7z" fill="#f4efe4"/></g><g filter="url(#te)" stroke="#5e4c40" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round">' + it[1] + '</g>'
+    + '<g filter="url(#te)" ' + ink + '><path d="M26 16h196v102H26zM30 20h188v94H30zM124 20v94M30 66h188" stroke="#8a6245" stroke-width="3"/><path d="M20 118h208"/><path d="M0 162h375M252 70h100v7H252zM260 70V34h12v36M273 70V28h10v42M284 70V38h13v32M299 33l10-2 6 38"/><path d="M326 52h16l-2 18h-12z"/>'
+    + '<path d="M278 104l26-14 14 24-30 8zM300 117l20 51M308 170h32"/><path d="M118 194l14-27q28-6 51 3 24-9 52-3l14 27q-34-6-66 3-33-9-65-3zM183 170v27"/><path class="wrote" d="M140 175q18-3 34 1M137 182q19-3 37 1M133 189q21-3 40 1M193 176q17-4 33-1M193 183q18-4 24-2" stroke="#8c99b3" stroke-width="1.300"/>'
+    + '<path d="M270 172h27v17q-2 7-13 7t-14-7zM297 176q9-1 8 6t-10 6"/></g>'
+    + '<g filter="url(#te)" stroke="#5e4c40" stroke-width="1.400" stroke-linejoin="round"><path d="M150 118q-3-20 9-27-3-6-1-15l7 5q5-2 10 0l7-5q2 9-1 15 12 7 9 27z" fill="#e8b878"/><path d="M165 82l1 7M170 81v8M175 82l-1 7M154 104l6 1M153 110l7 0M186 104l-6 1M187 110l-7 0" stroke="#b9793f" fill="none"/></g>'
+    + '<g transform="translate(206 160) rotate(38)" filter="url(#te)"><path d="M0 0h32l12 3.500L32 7H0z" fill="#33466f" stroke="#5e4c40"/><path d="M32 0l14 3.500L32 7z" fill="#e2bd66" stroke="#5e4c40"/></g></svg>';
+}
+function paintDesk(){ const el = $("desk-pic"); if (el) el.innerHTML = deskSvg(TODAY, new Date().getHours()) + deskLive(TODAY, new Date().getHours()); }
+
+// 絵の上に重ねる、動くもの（湯気、雪や花びら、星、猫のしっぽ）。下の絵を描き直させないよう別の層にする
+function deskLive(ds, hour){
+  const m = Number(ds.slice(5, 7)), night = hour >= 18 || hour < 5, kind = m === 12 || m < 3 ? "yuki" : m < 5 ? "hana" : m === 6 ? "ame" : m > 8 ? "ha" : "";
+  let f = "";
+  if (kind) for (let i = 0; i < (kind === "ame" ? 14 : kind === "yuki" ? 13 : 6); i++){
+    const x = 36 + (i * 67) % 178, y = 24 + (i * 41) % 86, d = kind === "ame" ? 1.1 + (i % 4) * .15 : 8 + (i * 5) % 6;
+    f += '<g class="fall ' + kind + '" style="animation-duration:' + d + 's;animation-delay:-' + (i * 1.7 % d).toFixed(2) + 's"><g transform="translate(' + x + ' ' + y + ')">'
+      + (kind === "yuki" ? '<circle r="' + (1.6 + i % 3 * .6) + '" fill="#fff"/>' : kind === "ame" ? '<path d="M0 0l-3 11" stroke="' + (night ? "#a9bfd2" : "#7f9bb2") + '" stroke-width="1.400"/>' : '<path d="M0-3q4 2 0 6-4-3 0-6z" fill="' + (kind === "hana" ? "#f1b8c4" : i % 2 ? "#e3ac4b" : "#d9793f") + '"/>') + '</g></g>';
+  }
+  if (night && kind !== "ame") f = [[48, 30], [84, 26], [112, 40], [146, 28], [206, 34], [66, 56], [158, 54]].map(([x, y], i) => '<circle class="star" cx="' + x + '" cy="' + y + '" r="1.300" fill="#fff0c4" style="animation-delay:-' + i * .9 + 's"/>').join("") + f;
+  return '<svg class="live" viewBox="0 0 375 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="dkPane"><path d="M32 22h90v42H32zM126 22h90v42h-90zM32 68h90v44H32zM126 68h20v44h-20zM194 68h22v44h-22z"/></clipPath></defs><g clip-path="url(#dkPane)">' + f + '</g>'
+    + '<path class="tail" d="M184 116q14 4 12 16-2 8-9 6" fill="none" stroke="#5e4c40" stroke-width="7" stroke-linecap="round"/><path class="tail" d="M184 116q14 4 12 16-2 8-9 6" fill="none" stroke="#e8b878" stroke-width="4.500" stroke-linecap="round"/>'
+    + '<g fill="none" stroke="' + (night ? "#fff8e6" : "#a08d78") + '" stroke-width="1.800" stroke-linecap="round"><path class="yuge" d="M279 167q-4-6 0-11t0-11"/><path class="yuge b" d="M288 167q-4-6 0-11t0-11"/></g></svg>';
+}
+// 記録がまだないところに置く小さな絵
+const EMPTY_ART = {
+  todo: '<path d="M22 22h46v34H22z" fill="#fffdf6"/><path d="M30 32h22M30 40h28M30 48h16"/><path d="M76 34h22v14q-2 8-11 8t-11-8zM98 38q8 0 7 6t-9 5" fill="#f4efe4"/><path d="M83 28q-3-5 1-9M91 28q-3-5 1-9M10 57h104"/>',
+  idea: '<path d="M46 40h28l-4 18H50z" fill="#c98a55"/><path d="M60 40V22M60 30q-14 0-15-13 14 0 15 13M60 25q2-13 16-13 0 13-16 13" fill="#a9c19a"/><path d="M14 58h92"/>',
+  book: '<path d="M28 48h58v9H28z" fill="#3d5179"/><path d="M34 38h50v10H34z" fill="#b5604b"/><path d="M30 28h48v10H30z" fill="#7f9a86"/><path d="M14 58h92M68 28v14l4-4 4 4V28" />',
+  note: '<path d="M22 50l9-24q16-4 29 2 14-6 29-2l9 24q-20-4-38 2-18-6-38-2z" fill="#fffdf6"/><path d="M60 28v24M34 34q10-2 18 1M31 41q12-2 21 1M14 58h92"/>'
+};
+function emptyArt(k, msg){ return '<div class="empty-art"><svg width="150" height="78" viewBox="0 0 120 64" aria-hidden="true"><g filter="url(#te)" fill="none" stroke="#5e4c40" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round">' + EMPTY_ART[k] + '</g></svg><p class="empty">' + msg + '</p></div>'; }
+// 書いた日の印。きょうまでの7日と、続いている日数
+function paintWeek(){
+  const el = $("week"); if (!el) return;
+  const wrote = (ds) => (calDays && calDays.has(ds)) || (ds === TODAY && todayDoc && (todayDoc.entries || []).length > 0);
+  const at = (n) => ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - n));
+  let run = 0; if (calDays){ for (let i = wrote(at(0)) ? 0 : 1; i < 3700 && wrote(at(i)); i++) run++; }
+  el.innerHTML = '<div class="wk7">' + [6, 5, 4, 3, 2, 1, 0].map((n) => { const ds = at(n), [y, m, d] = ds.split("-").map(Number), w = wrote(ds);
+    return '<button type="button" data-w7="' + ds + '" class="' + (w ? "w " : "") + (ds === TODAY ? "sel" : "") + '" aria-label="' + m + "月" + d + "日、" + (w ? "書いた日" : "まだ") + '"><small>' + WD[new Date(y, m - 1, d).getDay()] + '</small><b>' + d + '</b></button>'; }).join("") + '</div>'
+    + (run > 1 ? '<p class="run"><b>' + run + '</b>日続けて書いています</p>' : '');
+}
+// 記録したとき、日付の判子を押す
+function hanko(ds){
+  const [, m, d] = ds.split("-").map(Number), e = document.createElement("div"); e.className = "hanko"; e.setAttribute("aria-hidden", "true");
+  e.innerHTML = '<svg width="150" height="150" viewBox="0 0 100 100"><g filter="url(#te)" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="45" stroke-width="3"/><circle cx="50" cy="50" r="39" stroke-width="1.300"/><path d="M13 38h74M13 63h74" stroke-width="1.500"/></g><g fill="currentColor" text-anchor="middle" font-weight="600"><text x="50" y="31" font-size="13">JOURNAL</text><text x="50" y="58" font-size="21">' + m + '.' + d + '</text><text x="50" y="79" font-size="13">書きました</text></g></svg>';
+  const p = $("entry").getBoundingClientRect(); if (p.height && p.top > 0 && p.top + p.height / 2 < innerHeight - 90) e.style.bottom = Math.max(0, innerHeight - 2 * (p.top + p.height / 2)) + "px";   // 書いた紙の上に押す
+  document.body.appendChild(e); setTimeout(() => e.remove(), 1150);
+}
 /* ---------- 日付 ---------- */
 const now = new Date();
 const REAL_TODAY = ymd(now), REAL_MD = mdOf(now);
 let TODAY = REAL_TODAY, MD = REAL_MD, YEAR = now.getFullYear();   // 書いている日（ふだんは今日）
 const lastYearOf = () => (YEAR - 1) + "-" + MD;
 function paintWriteDate(){
+  paintDesk();
   const [y, m, d] = TODAY.split("-").map(Number);
   const isToday = TODAY === REAL_TODAY;
   $("t-eyebrow").textContent = y + "年 " + WD[new Date(y, m - 1, d).getDay()] + "曜日" + (isToday ? "" : "　（この日の分を書いています）");
   $("t-date").textContent = m + "月" + d + "日";
   $("ly-title").textContent = isToday ? "何年前の今日" : "何年前のこの日";
   $("today-h").textContent = isToday ? "今日の記録" : "この日の記録";
-  $("mood-label").textContent = isToday ? "TODAY'S CONDITION" : "CONDITION";
-  $("entry-label").textContent = isToday ? "TODAY'S JOURNAL" : "JOURNAL OF THE DAY";
+  $("mood-label").textContent = isToday ? "今日の調子" : "この日の調子";
+  $("entry-label").textContent = isToday ? "今日の日記" : "この日の日記";
   $("w-change").hidden = !$("w-panel").hidden;
   $("w-note").textContent = isToday ? "過去の日付を選ぶと、その日の分として記録されます" : m + "月" + d + "日の分として記録されます";
 }
+$("nib-write").innerHTML = nibMark(42, "#e2bd66"); $("nib-compass").innerHTML = nibMark(56); $("nib-login").innerHTML = nibMark(72);
 paintWriteDate();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) paintDesk(); });   // 開き直したとき、空の色を今の時間に合わせる
 
 /* ---------- 調子 ---------- */
 let mood = null;
 function renderMood(){
   const L = ["しんどい","いまいち","ふつう","よい","最高"];
-  $("mood").innerHTML = [1,2,3,4,5].map((n) => '<button type="button" data-m="' + n + '" aria-pressed="' + (mood === n) + '" aria-label="調子 ' + n + '、' + L[n - 1] + '"><b>' + n + '</b></button>').join("");
+  $("mood").innerHTML = [1,2,3,4,5].map((n) => '<button type="button" data-m="' + n + '" aria-pressed="' + (mood === n) + '" aria-label="調子 ' + n + '、' + L[n - 1] + '"><b>' + tenki(n, 42) + '</b><small>' + L[n - 1] + '</small></button>').join("");
 }
 renderMood();
 
@@ -1607,7 +1886,7 @@ function paintHabits(){
   const el = $("hb-card"), day = mornDay(), list = hbAll().filter((h) => hbScheduled(h, day));
   const done = list.filter((h) => hbState(h, day)).length;
   el.hidden = false;
-  el.innerHTML = '<div class="row-between"><span class="hb-lb">HABITS<span>' + done + '/' + list.length + '</span></span><button type="button" class="link" data-hbgo>習慣の設定 ›</button></div>'
+  el.innerHTML = '<div class="row-between"><span class="hb-lb">習慣<span>' + done + '/' + list.length + '</span></span><button type="button" class="link" data-hbgo>習慣の設定 ›</button></div>'
     + (false ? '<div class="hb-row"><span class="hb-box b' + (typeof mood === "number" ? " on" : "") + '" aria-hidden="true"></span><div class="hb-t"><b>今日の調子</b><span class="small">' + (typeof mood === "number" ? "調子 " + mood + "　（下のTODAY'S CONDITIONで変えられます）" : "1〜5を押してください") + '</span></div>'
       + (typeof mood === "number" ? '' : '<div class="hb-mood">' + [1, 2, 3, 4, 5].map((n) => '<button type="button" data-hbmood="' + n + '">' + n + '</button>').join("") + '</div>') + '</div>' : '')
     + list.map((h) => {
@@ -1638,7 +1917,7 @@ function paintHabitPane(){
   if (!hbYm) return;
   const [y, mo] = hbYm.split("-").map(Number), last = new Date(y, mo, 0).getDate(), today = mornDay(), all = hbAll();
   let h = '<div class="card hb-tr"><div class="mnav"><button class="icon-btn" type="button" data-hbm="-1" aria-label="前の月">‹</button><b class="hb-ml">' + y + '年' + mo + '月</b><button class="icon-btn" type="button" data-hbm="1" aria-label="次の月">›</button></div>'
-    + '<div class="hb-grid" style="grid-template-columns:72px repeat(' + last + ',minmax(0,1fr))"><span></span>'
+    + '<div class="hb-grid" style="grid-template-columns:88px repeat(' + last + ',minmax(0,1fr))"><span></span>'
     + Array.from({length: last}, (_, i) => '<span class="hb-dn">' + (i === 0 || (i + 1) % 5 === 0 ? i + 1 : '') + '</span>').join("");
   all.forEach((x) => {
     const c = x.kind === "life" ? "y" : "b";
@@ -1740,7 +2019,7 @@ document.addEventListener("change", (ev) => {
 let mornRefl = false, mornReflNeed = false, mornReflDone = false;
 function reflHtml(){
   const g = mornDay() === TODAY ? gciOf(todayDoc) : {good: "", challenge: "", insight: ""};
-  return '<div class="refl"><p class="eyebrow">YESTERDAY</p><h2>昨日をふり返る</h2><p class="small">1行ずつで大丈夫です。書かずに「次へ」でも進めます。</p>' + gciFields(g, "rf-") + '</div>';
+  return '<div class="refl"><h2>昨日をふり返る</h2><p class="small">1行ずつで大丈夫です。書かずに「次へ」でも進めます。</p>' + gciFields(g, "rf-") + '</div>';
 }
 async function reflSave(){
   const v = (k) => { const e = $("rf-" + k); return e ? e.value.trim() : ""; };
@@ -1929,6 +2208,7 @@ function renderToday(){
   const d = todayDoc;
   const entries = (d && d.entries) || [];
   $("today-card").hidden = entries.length === 0;
+  $("desk-pic").classList.toggle("done", entries.length > 0); if (typeof calDays !== "undefined") paintWeek();
   $("today-count").textContent = entries.length ? entries.length + "件" : "";
   $("today-entries").innerHTML = !d ? "" : hasVoice(d) ? rawFold(d, false) : entriesHtml(d);
   if (d && typeof d.mood === "number" && mood === null){ mood = d.mood; renderMood(); }
@@ -1994,6 +2274,7 @@ function paintLY(){
   $("ly-insight").hidden = true; $("ly-raw").hidden = true;
   $("ly-years").hidden = lyRows.length < 2;
   $("ly-years").innerHTML = lyRows.map((d) => '<button type="button" data-lyy="' + d.year + '" aria-pressed="' + (d.year === lySel) + '">' + (YEAR - d.year) + '年前　' + d.year + '</button>').join("");
+  const on = $("ly-years").querySelector('[aria-pressed="true"]'); if (on) $("ly-years").scrollLeft = Math.max(0, on.offsetLeft - $("ly-years").offsetLeft - 40);
   const d = lyRows.find((x) => x.year === lySel);
   if (!d){
     $("ly-date").textContent = "";
@@ -2004,7 +2285,8 @@ function paintLY(){
   else body.innerHTML = '<div class="group">' + entriesHtml(d) + '</div>';
   // 元のページの写真がある日は、下の「この日の手書きのページを見る」を出さない（同じ写真になるため）
   $("ly-card").classList.toggle("has-photo", /data-lbsrc/.test(body.innerHTML));
-  $("ly-date").textContent = jp(d.date) + (typeof d.mood === "number" ? "　調子 " + d.mood : "");
+  $("ly-date").innerHTML = esc(jp(d.date)) + "　" + moodHtml(d.mood);
+  $("ly-card").style.setProperty("--age", Math.min(42, (YEAR - d.year) * 9));
   if (d.ai && d.ai.insight){ $("ly-insight").hidden = false; $("ly-insight").querySelector("span").textContent = d.ai.insight; }
   $("ly-raw").hidden = !usesSummary(d);
   $("ly-raw").open = false;
@@ -2025,7 +2307,7 @@ function itemHtml(d){
   const ago = YEAR - d.year;
   const extra = [], g = gciOf(d);
   const insight = [["good", "GOOD"], ["challenge", "CHALLENGE"], ["insight", "気づき"]].filter(([k]) => g[k]).map(([k, l]) => '<div class="box"><b>' + l + '</b><span>' + esc(g[k]) + '</span></div>').join("");
-  const head = '<div class="item"><div class="row-between"><span class="year">' + d.year + '年' + (ago === 0 ? '（今年）' : '') + '</span><span class="small">' + (ago > 0 ? ago + '年前　' : '') + (typeof d.mood === "number" ? '調子 ' + d.mood : '') + '</span></div>';
+  const head = '<div class="item"><div class="row-between"><span class="year">' + d.year + '年' + (ago === 0 ? '（今年）' : '') + '</span><span class="small">' + (ago > 0 ? ago + '年前　' : '') + moodHtml(d.mood) + '</span></div>';
   // 音声の日は、まとめを見せて原文は押すと広がる。打ち込みや手書きは本文をそのまま
   if (usesSummary(d)) return head + '<p class="body">' + esc(d.ai.summary) + '</p>' + insight + rawFold(d, extra.join("")) + '</div>';
   return head + '<div class="group">' + entriesHtml(d) + '</div>' + insight + '</div>';
@@ -2053,7 +2335,7 @@ $("save").addEventListener("click", async () => {
     voiceRawFull = null; usedVoice = false; $("mic-status").textContent = "";
     const doc = {date: TODAY, md: MD, year: YEAR, entries: entries, mood: (mood ?? cur.mood ?? null), ai: cur.ai || null, updatedAt: new Date().toISOString()};
     await ref.set(doc);
-    todayDoc = doc; renderToday();
+    todayDoc = doc; if (calDays) calDays.add(TODAY); renderToday(); hanko(TODAY);
     entryEl.value = ""; ls.set("journal.draft", ""); ls.set("journal.voiceSafe", "");
     $("save-status").textContent = "保存しました（" + entries[entries.length - 1].t + "）";
     backupRows([[doc.date, entries[entries.length - 1].t, "JOURNAL", doc.mood ?? "", entries[entries.length - 1].text, new Date().toISOString()]]);
@@ -2241,7 +2523,7 @@ function fmHtml(v){
 function actionHtml(v){
   const fmx = v.fm || {}, m1 = (fmx.m1 || {}).cells || {}, useM1 = Object.keys(m1).some((k) => k !== "theme" && m1[k]);
   const cells = useM1 ? m1 : ((fmx.y1 || {}).cells || {});
-  let h = '<p class="eyebrow">TODAY\'S CHALLENGE</p><h2>今日の一歩</h2><p class="lead">' + (useM1 ? "1か月のマップ" : "1年後のマップ（1か月はまだ空です）") + 'と今日の予定を見たうえで、今日やってみることを1つ決めましょう。TODOにも入ります。書かずに終えても大丈夫です。</p>';
+  let h = '<h2>今日の一歩</h2><p class="lead">' + (useM1 ? "1か月のマップ" : "1年後のマップ（1か月はまだ空です）") + 'と今日の予定を見たうえで、今日やってみることを1つ決めましょう。TODOにも入ります。書かずに終えても大丈夫です。</p>';
   h += '<div class="morn-chips">' + fmAreasL().map(([k, l]) => '<button type="button" data-marea="' + k + '" aria-pressed="' + (mornArea === k) + '">' + visEsc(l) + '</button>').join("") + '</div>';
   if (mornArea && cells[mornArea]) h += '<div class="fm-detail" style="font-size:13px">' + visEsc(cells[mornArea]) + '</div>';
   h += '<textarea id="morn-action" class="date-input" rows="2" style="height:auto;min-height:64px" placeholder="例：理想の家の条件を3つ書き出す">' + visEsc(mornAction) + '</textarea>';
@@ -2304,7 +2586,7 @@ function reflEnter(){
   if (box.dataset.on) return;
   box.dataset.on = "1";
   if (!reflDate) reflDate = addD(mornDay(), -1);
-  box.innerHTML = '<div class="refl-head"><p class="eyebrow" id="refl-eb">YESTERDAY</p><div class="row-between" style="align-items:center"><h2 id="refl-title"></h2><span class="refl-nav"><button type="button" class="mini" id="refl-prev" aria-label="前の日">‹</button><button type="button" class="mini" id="refl-next" aria-label="次の日">›</button></span></div><p class="lead" id="refl-lead"></p></div>'
+  box.innerHTML = '<div class="refl-head"><p class="eyebrow" id="refl-eb">昨日</p><div class="row-between" style="align-items:center"><h2 id="refl-title"></h2><span class="refl-nav"><button type="button" class="mini" id="refl-prev" aria-label="前の日">‹</button><button type="button" class="mini" id="refl-next" aria-label="次の日">›</button></span></div><p class="lead" id="refl-lead"></p></div>'
     + '<div id="refl-s-mood"></div><div class="card refl-diary"><span class="hb-lb">日記</span><div id="refl-s-ent"></div><div id="refl-s-write"></div></div><div class="card refl-gci" id="refl-gci"></div><div id="refl-s-ly"></div>';
   const move = (node, slot) => { if (!node) return; const ph = document.createComment("refl"); node.before(ph); reflHome.push([node, ph]); $(slot).appendChild(node); };
   move($("mood-group"), "refl-s-mood"); move($("today-card"), "refl-s-ent"); move(entryEl.closest(".group"), "refl-s-write"); move($("ly-card"), "refl-s-ly");
@@ -2314,7 +2596,7 @@ function reflEnter(){
 async function reflShow(){
   const day = reflDate, [y, m, d] = day.split("-").map(Number), yd = addD(mornDay(), -1);
   $("w-panel").hidden = false; $("w-date").value = day; setWriteDate(day);
-  $("refl-eb").textContent = day === yd ? "YESTERDAY" : "DIARY";
+  $("refl-eb").textContent = day === yd ? "昨日" : "日記";
   $("refl-title").textContent = m + "月" + d + "日（" + WD[new Date(y, m - 1, d).getDay()] + "）";
   $("refl-next").disabled = day >= yd;
   $("mood-label").textContent = day === yd ? "昨日の調子" : "この日の調子";
@@ -2357,7 +2639,7 @@ async function paintCh(){
   const done = !!a || ls.get("journal.mornDone") === day, txt = (a && a.action) || "";
   const lab = a && a.area ? ((fmAreasL().find((c) => c[0] === a.area) || [])[1] || "") : "";
   el.hidden = false;
-  el.innerHTML = '<div class="row-between"><span class="hb-lb">TODAY\'S CHALLENGE</span><span class="small">' + (done ? "朝の流れ 済み" : "") + '</span></div>'
+  el.innerHTML = '<div class="row-between"><span class="hb-lb">今日の一歩</span><span class="small">' + (done ? "朝の流れ 済み" : "") + '</span></div>'
     + (txt ? '<div class="ch-t">' + esc(txt) + '</div>' + (lab ? '<span class="small">' + esc(lab) + '</span>' : '')
       : done ? '<span class="small">今日の一歩は決めませんでした</span>' : '<button type="button" class="btn" data-chstart>朝の流れを始める</button>');
 }
@@ -2367,7 +2649,7 @@ async function paintYd(){
   try { const s = await db.doc("days/" + day).get(); if (s.exists) d = s.data(); } catch(e){ return; }
   const g = gciOf(d), n = d ? (d.entries || []).length : 0;
   el.hidden = false;
-  el.innerHTML = '<div class="row-between"><span class="hb-lb">昨日<span>' + m + '月' + dd + '日</span></span>' + (d && typeof d.mood === "number" ? '<span class="small">調子 ' + d.mood + '</span>' : '') + '</div>'
+  el.innerHTML = '<div class="row-between"><span class="hb-lb">昨日<span>' + m + '月' + dd + '日</span></span>' + moodHtml(d && d.mood) + '</div>'
     + (g.good ? '<div class="yd-l"><b>GOOD</b>' + esc(g.good) + '</div>' : '') + (g.insight ? '<div class="yd-l"><b>気づき</b>' + esc(g.insight) + '</div>' : '')
     + (n ? '' : '<div class="row-between" style="align-items:center"><span class="empty">日記はまだ書いていません</span><button type="button" class="mini" data-ydwrite>書く</button></div>');
 }
@@ -2697,8 +2979,10 @@ async function syncSheet(quiet){ return;   // 前の仕組み（LOGシートか�
 $("p-import").addEventListener("click", () => syncSheet(false));
 
 /* ---------- 溜め日記：書いていない日 ---------- */
+$("week").addEventListener("click", (ev) => { const b = ev.target.closest("[data-w7]"); if (!b) return; $("w-panel").hidden = b.dataset.w7 === REAL_TODAY; $("w-date").value = b.dataset.w7; setWriteDate(b.dataset.w7); loadMissing().catch(() => {}); });
 async function loadMissing(){
   if (!db) return;
+  loadCalDays().then(paintWeek).catch(() => {});
   const days = [];
   for (let i = 1; i <= 14; i++){ const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); days.push(ymd(d)); }
   const snap = await daysCol().where("date", ">=", days[days.length - 1]).limit(100).get();
@@ -2992,7 +3276,7 @@ document.querySelector(".mode[aria-label='書く種類']").addEventListener("cli
   writeMode = b.dataset.mode;
   b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   const isIdea = writeMode === "idea", isBook = writeMode === "book";
-  $("entry-label").textContent = isIdea ? "NEW IDEA" : isBook ? "LEARNING NOTE" : (TODAY === REAL_TODAY ? "TODAY'S JOURNAL" : "JOURNAL OF THE DAY");
+  $("entry-label").textContent = isIdea ? "新しいIDEA" : isBook ? "学びのメモ" : (TODAY === REAL_TODAY ? "今日の日記" : "この日の日記");
   entryEl.placeholder = isIdea ? "思いついたことをそのまま。AIが中身と次の一歩に整理します" : isBook ? "書名から書き始めてください。AIが内容、学び、1つの行動に整理します" : "思いついた順でかまいません";
   $("save").textContent = isIdea ? "IDEAを残す" : isBook ? "本の記録を残す" : "記録する";
 });
@@ -3071,7 +3355,7 @@ async function renderIdeas(){
     const filt = !!(q.trim() || yv || mv); $("ideas-note").hidden = !filt; $("ideas-note").textContent = filt ? all.length + "件のうち" + rows.length + "件" : "";
     el.innerHTML = rows.length ? rows.map((x) => '<div class="item idea"><div class="row-between"><span class="ttl">' + esc(x.title || "（名前なし）") + '</span><span class="small">' + md2(x.date) + (x.src === "diary" ? "　JOURNALから" : "") + '</span></div>'
       + (x.core ? '<p class="body">' + esc(x.core) + '</p>' : '') + (x.next ? '<div class="box"><b>次の一歩</b><span>' + esc(x.next) + '</span></div>' : '') + todoBtn(x.next, "IDEA") + '</div>').join("")
-      : '<div class="item"><p class="empty">' + (q.trim() ? "見つかりませんでした。" : "まだIDEAはありません。今日を書くでIDEAに切り替えて書くと、ここに並びます。") + '</p></div>'; };
+      : '<div class="item"><p class="empty">' + (q.trim() ? "見つかりませんでした。" : "まだIDEAはありません。「今日」の画面でIDEAに切り替えて書くと、ここに並びます。") + '</p></div>'; };
   if (ideasCache) paint(ideasCache); else el.innerHTML = '<div class="item"><p class="empty">読み込んでいます</p></div>';
   if (!db) return;
   try { const s2 = await db.collection("ideas").orderBy("at", "desc").limit(200).get(); ideasCache = s2.docs.map((x) => x.data()); paint(ideasCache); } catch(e){}
@@ -3081,7 +3365,7 @@ async function renderBooks(){
   const paint = (all) => {
     const q = $("books-q").value;
     const rows = all.filter((x) => { const bi = bookInfo[bookKey(x.title)] || {}; return qMatch(q, x.title || "", x.author || "", x.note || "", x.takeaway || "", x.raw || "", x.action || "", bi.title || "", (bi.authors || []).join(" ")); });
-    if (!rows.length){ el.innerHTML = '<div class="item"><p class="empty">' + (q.trim() ? "見つかりませんでした。" : "まだ本の記録はありません。今日を書くでBOOKに切り替えて書くと、ここに並びます。") + '</p></div>'; return; }
+    if (!rows.length){ el.innerHTML = '<div class="item"><p class="empty">' + (q.trim() ? "見つかりませんでした。" : "まだ本の記録はありません。「今日」の画面でBOOKに切り替えて書くと、ここに並びます。") + '</p></div>'; return; }
     // 本ごとにまとめる。新しく読んだ本が上
     const groups = [];
     rows.forEach((x) => { const k = x.title || "（書名なし）"; let g = groups.find((y) => y.k === k); if (!g){ g = {k: k, author: x.author, org: x.org || "", kind: x.kind || "book", list: []}; groups.push(g); } if (x.kind && x.kind !== "book") g.kind = x.kind; if (!g.org && x.org) g.org = x.org; g.list.push(x); });
@@ -3328,10 +3612,10 @@ function schedAddHtml(day){ return '<div class="sc-add"><label class="tbox"><inp
 // 毎朝のMY COMPASSの4番目
 function schedHtml(day){
   const L = dayList(day), d = dObj(day);
-  let h = "<h2>TODAY'S SCHEDULE</h2><p class=\"lead\">" + (d.getMonth() + 1) + "月" + d.getDate() + "日 (" + WD[d.getDay()] + ") の予定です。<br>時間を決めていないものはMUST DOに入ります。</p>";
-  if (L.allday.length) h += '<div class="sc-card ad-card"><div class="sc-lb">ALL DAY</div>' + L.allday.map((x) => alldayRow(x, day)).join("") + '</div>';
+  let h = "<h2>今日の予定</h2><p class=\"lead\">" + (d.getMonth() + 1) + "月" + d.getDate() + "日 (" + WD[d.getDay()] + ") の予定です。<br>時間を決めていないものはMUST DOに入ります。</p>";
+  if (L.allday.length) h += '<div class="sc-card ad-card"><div class="sc-lb">終日</div>' + L.allday.map((x) => alldayRow(x, day)).join("") + '</div>';
   h += '<div class="sc-card"><div class="sc-lb">MUST DO</div>' + (L.must.length ? L.must.map((x) => scCk(x, day)).join("") : '<span class="small">ありません</span>') + '</div>';
-  h += '<div class="sc-card"><div class="sc-lb">TIME</div>' + (L.time.length ? L.time.map((x) => '<div class="sc-t"><span class="tm">' + tRangeHtml(x) + '</span>' + scCk(x, day) + '</div>').join("") : '<span class="small">時間の決まった予定はありません</span>') + '</div>';
+  h += '<div class="sc-card"><div class="sc-lb">時間の決まった予定</div>' + (L.time.length ? L.time.map((x) => '<div class="sc-t"><span class="tm">' + tRangeHtml(x) + '</span>' + scCk(x, day) + '</div>').join("") : '<span class="small">時間の決まった予定はありません</span>') + '</div>';
   h += schedAddHtml(day);
   h += '<div class="sc-links"><button type="button" class="mini" data-plan="' + day + '">週の予定を入れる</button><button type="button" class="mini" data-brd>繰り返しを直す</button></div>';
   return h;
@@ -3342,7 +3626,7 @@ function paintHomeSched(){
   const day = mornDay(), L = dayList(day);
   if (!L.must.length && !L.time.length && !L.allday.length){ el.hidden = true; el.innerHTML = ""; return; }
   el.hidden = false;
-  el.innerHTML = '<div class="sc-card"><div class="sc-lb row-lb"><span>TODAY\'S SCHEDULE</span><button type="button" class="sc-more" data-plan="' + day + '">予定を直す</button></div>'
+  el.innerHTML = '<div class="sc-card"><div class="sc-lb row-lb"><span>今日の予定</span><button type="button" class="sc-more" data-plan="' + day + '">予定を直す</button></div>'
     + L.allday.map((x) => alldayRow(x, day)).join("")
     + (L.time.length ? L.time.map((x) => '<div class="sc-t"><span class="tm">' + tRangeHtml(x) + '</span>' + scCk(x, day) + '</div>').join("") : '')
     + (L.must.length ? (L.time.length || L.allday.length ? '<div class="sc-lb" style="margin-top:6px">MUST DO</div>' : '') + L.must.map((x) => scCk(x, day)).join("") : '') + '</div>';
@@ -3512,11 +3796,11 @@ function paintPlan(){
   $("plan-foot").hidden = false;
   // MUST DOは4件まで出し、多い日は「ほか○件」でたたむ
   const L = dayList(planDay), many = L.must.length > 4, shown = many && !planMustOpen ? L.must.slice(0, 4) : L.must;
-  let h = (L.allday.length ? '<div class="sc-card ad-card"><div class="sc-lb">ALL DAY</div>' + L.allday.map((x) => alldayRow(x, planDay)).join("") + '</div>' : '')
+  let h = (L.allday.length ? '<div class="sc-card ad-card"><div class="sc-lb">終日</div>' + L.allday.map((x) => alldayRow(x, planDay)).join("") + '</div>' : '')
     + '<div class="sc-card"><div class="sc-lb row-lb"><span>MUST DO' + (L.must.length ? "　" + L.must.length : "") + '</span>' + (many && planMustOpen ? '<button type="button" class="sc-more" data-pmore>たたむ</button>' : '') + '</div>'
     + (L.must.length ? shown.map((x) => planMust(x, planDay)).join("") : '<span class="small">ありません</span>')
     + (many && !planMustOpen ? '<button type="button" class="sc-more" data-pmore>ほか' + (L.must.length - 4) + '件を見る</button>' : '') + '</div>';
-  h += '<div class="sc-card plan-grid"><div class="sc-lb" style="padding-bottom:6px">TIME　空いているマスを押すと、その時間で追加できます</div>' + planTimeline(L.time);
+  h += '<div class="sc-card plan-grid"><div class="sc-lb" style="padding-bottom:6px">時間<span class="small" style="font-weight:400;margin-left:8px">空いているマスを押すと追加できます</span></div>' + planTimeline(L.time);
   const asTab = $("plan").classList.contains("as-tab");
   $("plan-body").innerHTML = (asTab ? mcStrip() : '') + h + '</div>' + (asTab ? brdBtnHtml() : '');
   // 追加欄は下に固定（書きかけが消えないよう、作るのは最初の1回だけ）
@@ -4174,7 +4458,7 @@ async function renderTodo(){
     // 期限のあるものを上に（近い順）、終わったものは終わった日の新しい順
     const open = rows.filter((x) => !x.done).sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : (a.due || "9999") > (b.due || "9999") ? 1 : (a.at < b.at ? 1 : -1));
     const done = rows.filter((x) => x.done).sort((a, b) => (a.doneAt || "") < (b.doneAt || "") ? 1 : -1);
-    $("todo-open").innerHTML = open.length ? open.map(todoHtml).join("") : '<div class="item"><p class="empty">TODOはありません。</p></div>';
+    $("todo-open").innerHTML = open.length ? open.map(todoHtml).join("") : emptyArt("todo", "TODOはありません。ひと休みできます。");
     $("todo-done-wrap").hidden = done.length === 0;
     $("todo-done-label").textContent = "終わったこと（" + done.length + "）";
     $("todo-done").innerHTML = done.map(todoHtml).join("");
@@ -4285,7 +4569,7 @@ $("hy-grid").addEventListener("click", (ev) => { const b = ev.target.closest("[d
 async function renderHayato(){
   const el = $("rv-hayato");
   const paint = (rows) => { paintHyCal(rows); el.innerHTML = rows.length ? rows.map((d) => '<div class="item" data-hyday="' + d.date + '"><span class="small">' + md2(d.date) + '</span><p class="body">' + esc(d.ai.hayato) + '</p></div>').join("")
-      : '<div class="item"><p class="empty">日記で隼人のことを話すと、AIが拾ってここに並べます。</p></div>'; };
+      : emptyArt("note", "日記で隼人のことを話すと、AIが拾ってここに並べます。"); };
   if (hayatoCache) paint(hayatoCache); else el.innerHTML = '<div class="item"><p class="empty">読み込んでいます</p></div>';
   if (!db) return;
   try { const s2 = await daysCol().where("hasHayato", "==", true).orderBy("date", "desc").limit(300).get(); hayatoCache = s2.docs.map((x) => x.data()).filter((d) => d.ai && d.ai.hayato); paint(hayatoCache); } catch(e){}
@@ -4383,6 +4667,14 @@ $("p-backup-all").addEventListener("click", async () => {
 });
 
 /* ---------- 画面切り替え ---------- */
+document.addEventListener("click", (ev) => { if (ev.target.closest("[data-gear]")) document.querySelector('nav.tabs button[data-view="prefs"]').click(); });
+// どの画面からでも、押したらすぐ書ける（iPhoneで文字盤が出るよう、押した流れのまま欄に入る）
+$("write-go").addEventListener("click", (ev) => {
+  ev.stopPropagation();
+  if (currentView !== "today") document.querySelector('nav.tabs button[data-view="today"]').click();
+  const top = $("entry-label").getBoundingClientRect().top - $("scr").getBoundingClientRect().top + $("scr").scrollTop - 112;
+  $("scr").scrollTop = top; entryEl.focus({preventScroll: true});
+});
 let currentView = "today", prefsRendered = false, fontsLoaded = false;
 document.querySelector("nav.tabs").addEventListener("click", (ev) => {
   const b = ev.target.closest("button[data-view]"); if (!b) return;
