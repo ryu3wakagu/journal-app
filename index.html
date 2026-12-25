@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="JOURNAL">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#E9F0F7">
-<meta name="journal-ver" content="77">
+<meta name="journal-ver" content="78">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -998,7 +998,7 @@ nav.tabs .write-go{overflow:visible;justify-content:flex-end;color:var(--accentT
 .p-write>.group{gap:10px} #entry-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #w-panel{padding:14px;background:var(--soft)} #w-panel .fold{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .mode[aria-label="書く種類"]{display:flex;gap:22px;background:none} .mode[aria-label="書く種類"] button{flex:none;min-height:44px;padding:0;border-bottom:2px solid transparent;font-size:15px} .mode[aria-label="書く種類"] button[aria-pressed="true"]{border-bottom-color:var(--stamp)}
-#entry{min-height:0;height:118px;padding:0 2px;background-position:0 0;border:0;border-top:1px solid var(--line);transition:height .2s;resize:none} #entry.wide{height:262px} #entry:focus-visible{outline:0;border-top-color:var(--text)}
+#entry{min-height:0;height:145px;padding:0 2px;background-position:0 0;border:0;border-top:1px solid var(--line);overflow:hidden;resize:none} #entry:focus-visible{outline:0;border-top-color:var(--text)}
 .write-bar{margin-top:2px} .mic-row:not(:has(span:not(:empty))){display:none}
 #hand-add .btn{min-height:44px;border:0;background:none;font-size:13px;font-weight:400;color:var(--sub);justify-content:flex-start!important;padding:0} #hand-add>.small{display:none}
 .moods{padding:0}
@@ -1032,6 +1032,29 @@ nav.tabs [data-view]{--n:var(--accent)!important} nav.tabs button[aria-current="
 .cal-grid button{aspect-ratio:auto;width:100%}
 .pref{padding-inline:0} .pref>summary{padding-inline:0} .scard>summary{padding:14px 0} .scard .sbody{padding-inline:0}
 .desk .day{align-items:flex-end} .desk .link,.desk .eyebrow{white-space:nowrap} .sc-more{font-family:var(--font);font-weight:400}
+
+/* ===== 4回目：今日の画面の手直し ===== */
+/* 画面全体が動かないように：端での跳ね返りと、横へのずれを止める */
+#scr{overscroll-behavior:none;touch-action:pan-y} .morn,.plan{overscroll-behavior:none}
+nav.tabs,nav.tabs button,.view>.head,.view>.head button{touch-action:none}
+@media (max-width:600px){.wrap{overflow-x:clip}}
+/* 気づきなどの囲み：上下だけの点線と灰色をやめ、見出しと言葉だけで見せる */
+.box{background:none;border:0;padding:0;display:block} .box b,.box>b:first-child{display:block;font:700 13px/1.6 var(--font);color:var(--stamp);margin-bottom:2px} .box span{display:block;font-size:18px;line-height:1.75}
+.box .todo-cand span{font-size:16px} .box[hidden]{display:none}
+.yd-l{display:block;font-size:18px;line-height:1.75} .yd-l b{display:block;font:700 13px/1.6 var(--font);color:var(--stamp);margin:0 0 2px} .yd-l + .yd-l{margin-top:4px}
+/* 昨日 → 何年前の今日 */
+.p-back{border-top:1px solid var(--text)!important;padding:24px 0 0!important} .p-back #ly-card{margin-top:0;margin-bottom:0}
+/* 何年前：書いた年を全部、折り返して並べる */
+.ly-years{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px 6px;overflow:visible;padding:0}
+.ly-years button,.ly-years button[aria-pressed="true"]{min-height:50px;border:0;border-radius:4px;padding:5px 0;font-size:14px;line-height:1.35;text-align:center} .ly-years button small{display:block;font-size:12px}
+.ly-years button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent);font-weight:700}
+/* 選んだ日：丸ごと塗る */
+.wk7 .sel small{color:var(--text)} .wk7 .sel b{background:var(--accent);color:var(--onAccent);border-radius:50%;font-weight:700}
+.wk7 .sel.w::after{width:44px;height:44px;margin-left:-22px;top:14px}
+#w-today{display:flex;justify-content:space-between;align-items:center;gap:10px;width:calc(100% - 2*var(--side));margin:12px var(--side) 0;min-height:46px;padding:0 14px;border:0;border-radius:4px;background:color-mix(in srgb,var(--stamp) 11%,var(--card));color:var(--text);font:inherit;font-size:14px;text-align:left} #w-today[hidden]{display:none} #w-today b{color:var(--stamp);white-space:nowrap}
+#v-today.other .run{display:none}
+.chip:active{transform:scale(.97)}
+#v-today.other #w-back{display:none}
 </style>
 
 </head>
@@ -1078,7 +1101,7 @@ nav.tabs [data-view]{--n:var(--accent)!important} nav.tabs button[aria-current="
 <!-- 今日を書く -->
 <section id="v-today" class="view">
   <div class="head"><button type="button" class="gear" data-gear aria-label="設定"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.800a3.200 3.200 0 1 0 .1 0M12 2.500v3M12 18.500v3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M2.500 12h3M18.500 12h3M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg></button><h1>JOURNAL</h1><button type="button" class="bell" id="bell-btn" data-bell aria-label="お知らせ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bell-n" hidden></i></button></div>
-  <div class="desk"><div id="desk-pic"></div><div class="day"><div><div class="eyebrow" id="t-eyebrow"></div><div class="big" id="t-date" role="heading" aria-level="2"></div></div><button class="link" id="w-change" type="button">別の日を書く</button></div><div id="week"></div></div>
+  <div class="desk"><div id="desk-pic"></div><div class="day"><div><div class="eyebrow" id="t-eyebrow"></div><div class="big" id="t-date" role="heading" aria-level="2"></div></div><button class="link" id="w-change" type="button">別の日を書く</button></div><div id="week"></div><button type="button" id="w-today" hidden><span>この日の分を書いています</span><b>今日に戻る</b></button></div>
   <div class="part p-write">
   <div class="notice" id="w-panel" hidden>
     <div class="group">
@@ -1125,8 +1148,10 @@ nav.tabs [data-view]{--n:var(--accent)!important} nav.tabs button[aria-current="
     <div class="entries" id="today-entries"></div>
   </article>
 
+  <div class="box" id="my-insight" hidden><b>気づき</b><span></span></div>
+
   <article class="card" id="ai-card" hidden>
-    <button type="button" class="row-between ai-head" id="ai-head" aria-expanded="false"><h2 class="accent">今日の整理</h2><span class="small" id="ai-head-r">開く ›</span></button>
+    <button type="button" class="row-between ai-head" id="ai-head" aria-expanded="false"><h2 class="accent" id="ai-h">今日の整理</h2><span class="small" id="ai-head-r">開く ›</span></button>
     <p class="body" id="ai-summary"></p>
     <div class="box" id="ai-good"><b>よかったこと</b><span></span></div>
     <div class="box" id="ai-challenge"><b>課題</b><span></span></div>
@@ -1146,6 +1171,7 @@ nav.tabs [data-view]{--n:var(--accent)!important} nav.tabs button[aria-current="
   <div class="vis-open-row"><button type="button" class="compass-btn" id="vis-open"><span class="cb-icon" id="nib-compass"></span><span class="cb-text"><b>MY COMPASS</b><small id="vis-streak">今日の方角を確かめる</small></span><svg class="cb-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="part p-back">
+  <article class="card yd-card" id="yd-card" hidden></article>
   <article class="card" id="ly-card">
     <div class="row-between"><h2 class="accent" id="ly-title">何年前の今日</h2><span class="small" id="ly-date"></span></div>
     <div class="ly-years" id="ly-years" hidden></div>
@@ -1159,7 +1185,6 @@ nav.tabs [data-view]{--n:var(--accent)!important} nav.tabs button[aria-current="
     <div class="label">もっと前の今日</div>
     <div class="list" id="older-list"></div>
   </div>
-  <article class="card yd-card" id="yd-card" hidden></article>
   </div>
 </section>
 
@@ -1753,8 +1778,10 @@ function paintWeek(){
   const wrote = (ds) => (calDays && calDays.has(ds)) || (ds === TODAY && todayDoc && (todayDoc.entries || []).length > 0);
   const at = (n) => ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - n));
   let run = 0; if (calDays){ for (let i = wrote(at(0)) ? 0 : 1; i < 3700 && wrote(at(i)); i++) run++; }
-  el.innerHTML = '<div class="wk7">' + [6, 5, 4, 3, 2, 1, 0].map((n) => { const ds = at(n), [y, m, d] = ds.split("-").map(Number), w = wrote(ds);
-    return '<button type="button" data-w7="' + ds + '" class="' + (w ? "w " : "") + (ds === TODAY ? "sel" : "") + '" aria-label="' + m + "月" + d + "日、" + (w ? "書いた日" : "まだ") + '"><small>' + WD[new Date(y, m - 1, d).getDay()] + '</small><b>' + d + '</b></button>'; }).join("") + '</div>'
+  // 選んだ日が7日より前なら、その日が真ん中に来るところまで戻して見せる
+  const [ty, tm, td] = TODAY.split("-").map(Number), ago = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(ty, tm - 1, td)) / 864e5), end = ago > 6 ? ago - 3 : 0;
+  el.innerHTML = '<div class="wk7">' + [6, 5, 4, 3, 2, 1, 0].map((n) => { n += end; const ds = at(n), [y, m, d] = ds.split("-").map(Number), w = wrote(ds);
+    return '<button type="button" data-w7="' + ds + '" class="' + (w ? "w " : "") + (ds === TODAY ? "sel" : "") + '" aria-pressed="' + (ds === TODAY) + '" aria-label="' + m + "月" + d + "日、" + (w ? "書いた日" : "まだ") + '"><small>' + (ds === REAL_TODAY ? '今日' : WD[new Date(y, m - 1, d).getDay()]) + '</small><b>' + d + '</b></button>'; }).join("") + '</div>'
     + (run > 1 ? '<p class="run"><b>' + run + '</b>日続けて書いています</p>' : '');
 }
 // 記録したとき、日付の判子を押す
@@ -1773,9 +1800,11 @@ function paintWriteDate(){
   paintDesk();
   const [y, m, d] = TODAY.split("-").map(Number);
   const isToday = TODAY === REAL_TODAY;
-  $("t-eyebrow").textContent = y + "年 " + WD[new Date(y, m - 1, d).getDay()] + "曜日" + (isToday ? "" : "　・この日の分");
+  $("t-eyebrow").textContent = y + "年 " + WD[new Date(y, m - 1, d).getDay()] + "曜日" + (isToday ? "" : "　");
   $("t-date").textContent = m + "月" + d + "日";
   $("ly-title").textContent = isToday ? "何年前の今日" : "何年前のこの日";
+  $("ai-h").textContent = isToday ? "今日の整理" : "この日の整理";
+  $("w-today").hidden = isToday; $("v-today").classList.toggle("other", !isToday);
   $("today-h").textContent = isToday ? "今日の記録" : "この日の記録";
   $("mood-label").textContent = isToday ? "今日の調子" : "この日の調子";
   $("entry-label").textContent = isToday ? "今日の日記" : "この日の日記";
@@ -2260,7 +2289,7 @@ function renderToday(){
   setTimeout(() => { paintGci(); $("mood-group").hidden = TODAY === mornDay(); if (typeof paintHabits === "function" && !$("hb-card").hidden) paintHabits(); }, 0);
   const d = todayDoc;
   const entries = (d && d.entries) || [];
-  $("today-card").hidden = entries.length === 0;
+  $("today-card").hidden = entries.length === 0; fillBox("my-insight", gciOf(d).insight);
   $("desk-pic").classList.toggle("done", entries.length > 0); if (typeof calDays !== "undefined") paintWeek();
   $("today-count").textContent = entries.length ? entries.length + "件" : "";
   $("today-entries").innerHTML = !d ? "" : hasVoice(d) ? rawFold(d, false) : entriesHtml(d);
@@ -2325,8 +2354,8 @@ async function loadLastYear(){
 function paintLY(){
   const body = $("ly-body");
   $("ly-insight").hidden = true; $("ly-raw").hidden = true;
-  $("ly-years").hidden = lyRows.length < 2;
-  $("ly-years").innerHTML = lyRows.map((d) => '<button type="button" data-lyy="' + d.year + '" aria-pressed="' + (d.year === lySel) + '">' + (YEAR - d.year) + '年前　' + d.year + '</button>').join("");
+  $("ly-years").hidden = lyRows.length < 1;
+  $("ly-years").innerHTML = lyRows.map((d) => '<button type="button" data-lyy="' + d.year + '" aria-pressed="' + (d.year === lySel) + '">' + (YEAR - d.year) + '年前<small>' + d.year + '</small></button>').join("");
   const on = $("ly-years").querySelector('[aria-pressed="true"]'); if (on) $("ly-years").scrollLeft = Math.max(0, on.offsetLeft - $("ly-years").offsetLeft - 40);
   const d = lyRows.find((x) => x.year === lySel);
   if (!d){
@@ -2340,7 +2369,7 @@ function paintLY(){
   $("ly-card").classList.toggle("has-photo", /data-lbsrc/.test(body.innerHTML));
   $("ly-date").innerHTML = esc(jp(d.date)) + "　" + moodHtml(d.mood);
   $("ly-card").style.setProperty("--age", Math.min(42, (YEAR - d.year) * 9));
-  if (d.ai && d.ai.insight){ $("ly-insight").hidden = false; $("ly-insight").querySelector("span").textContent = d.ai.insight; }
+  fillBox("ly-insight", gciOf(d).insight || (d.ai && d.ai.insight));
   $("ly-raw").hidden = !usesSummary(d);
   $("ly-raw").open = false;
   if (usesSummary(d)){
@@ -3050,7 +3079,6 @@ $("missing-list").addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-wd]"); if (!b) return;
   $("w-panel").hidden = false; $("w-date").value = b.dataset.wd; setWriteDate(b.dataset.wd);
   loadMissing().catch(() => {});
-  $("entry").focus();
 });
 
 /* ---------- 手書きのページ ---------- */
@@ -3183,8 +3211,9 @@ function setWriteDate(str){
   }
 }
 $("w-date").max = REAL_TODAY;
-$("w-change").addEventListener("click", () => { $("w-panel").hidden = false; $("w-date").value = TODAY; paintWriteDate(); $("w-date").focus(); });
+$("w-change").addEventListener("click", () => { $("w-panel").hidden = false; $("w-date").value = TODAY; paintWriteDate(); });
 $("w-date").addEventListener("change", (ev) => setWriteDate(ev.target.value));
+$("w-today").addEventListener("click", () => $("w-back").click());
 $("w-back").addEventListener("click", () => { $("w-panel").hidden = true; setWriteDate(REAL_TODAY); });
 
 /* ---------- 手書きのページを追加 ---------- */
@@ -4722,9 +4751,24 @@ $("p-backup-all").addEventListener("click", async () => {
 /* ---------- 画面切り替え ---------- */
 document.addEventListener("click", (ev) => { if (ev.target.closest("[data-gear]")) document.querySelector('nav.tabs button[data-view="prefs"]').click(); });
 // どの画面からでも、押したらすぐ書ける（iPhoneで文字盤が出るよう、押した流れのまま欄に入る）
-entryEl.addEventListener("focus", () => entryEl.classList.add("wide")); if (entryEl.value) entryEl.classList.add("wide");
+function entryFit(){
+  const sc = $("scr"), y = sc.scrollTop; entryEl.style.height = "0px";
+  entryEl.style.height = Math.max(4, Math.ceil((entryEl.scrollHeight - 2) / 36)) * 36 + 1 + "px"; sc.scrollTop = y;
+}
+(function(){   // 音声やAIの整え直しで中身が入れ替わったときも、高さを合わせる
+  const p = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+  Object.defineProperty(entryEl, "value", {configurable: true, get(){ return p.get.call(this); }, set(v){ p.set.call(this, v); entryFit(); }});
+})();
+entryEl.addEventListener("input", entryFit); window.addEventListener("resize", entryFit); entryFit();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(entryFit);
+// 文字盤を閉じたあと、iPhoneが画面全体をずらしたままにすることがあるので、元の位置に戻す
+function pageHome(){
+  const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
+}
+document.addEventListener("focusout", () => { setTimeout(pageHome, 60); setTimeout(pageHome, 350); });
+if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(pageHome, 60));
 $("write-go").addEventListener("click", (ev) => {
-  entryEl.classList.add("wide");
   ev.stopPropagation();
   if (currentView !== "today") document.querySelector('nav.tabs button[data-view="today"]').click();
   const top = document.querySelector(".mode[aria-label='書く種類']").getBoundingClientRect().top - $("scr").getBoundingClientRect().top + $("scr").scrollTop - 62;
